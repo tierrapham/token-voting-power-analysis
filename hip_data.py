@@ -1,6 +1,5 @@
 import csv
 import pandas as pd
-import glob
 
 def get_files():
     # A dictionary to associate each HIP selection with the correct file pathway
@@ -52,4 +51,10 @@ def load_selected_data (hip_files, hip_selection):
 
 def load_hip_data():
     hip_df = pd.read_csv('hip_inventory_70-150.csv')
+    return hip_df
+
+def clean_hip_data(hip_df):
+    hip_df = hip_df.dropna(axis=0, how='all') # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html
+    hip_df = hip_df.dropna(axis=1, how='all')
+    hip_df = hip_df.drop_duplicates() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
     return hip_df
