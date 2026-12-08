@@ -40,7 +40,7 @@ def display_results(top_n, top_n_df, top_percent):
 
     st.divider() # Divides sections on the website
 
-def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
+def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
     with st.container(border=True):
         st.subheader("Helium Governance")
         st.caption("Governance overview and voting analytics")
