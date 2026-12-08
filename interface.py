@@ -1,4 +1,5 @@
 import streamlit as st
+import plotly.graph_objects as go
 
 def display_intro_message():
     # Website title and introduction message
@@ -45,7 +46,6 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         st.caption("Governance overview and voting analytics")
 
         st.write("1. Governance Summary")
-
         col1, col2 = st.columns(2)
         with col1.container(border=True):
             st.metric("**Total HIPs**", hip_total)
@@ -61,5 +61,40 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         st.write("2. Proposal Outcomes")
         col5, col6, col7 = st.columns(3)
         col5.markdown(f":green[**{passed_hips}**]") # Used information from: https://docs.streamlit.io/develop/api-reference/text/st.markdown
+        col5.write("Passed")
         col6.markdown(f":red[**{rejected_hips}**]")
+        col6.write("Rejected")
         col7.markdown(f":gray[**{withdrawn_hips}**]")
+        col7.write("Withdrawn")
+        fig = go.Figure()
+        fig.add_trace(go.Bar(
+            y=['HIP Outcomes'],
+            x=[approval_rate],
+            name='Passed',
+            orientation='h',
+            marker=dict(
+                color='green')
+        ))
+        fig.add_trace(go.Bar(
+            y=['HIP Outcomes'],
+            x=[rejection_rate],
+            name='Rejected',
+            orientation='h',
+            marker=dict(color='red')
+        ))
+        fig.add_trace(go.Bar(
+            y=['HIP Outcomes'],
+            x=[withdrawal_rate],
+            name='Withdrawn',
+            orientation='h',
+            marker=dict(color='gray')
+        )) # Used information from: https://plotly.com/python/horizontal-bar-charts/
+        fig.update_layout(barmode='stack')
+        st.plotly_chart(fig, height=250)
+
+        st.write("3. Voting Participation")
+        col8, col9 = st.columns(2)
+        total_vehnt_cast_trill = total_vehnt_cast/ 1000000000000
+        col8.metric("Total veHNT Cast", f"{total_vehnt_cast_trill:,.2f}T")
+        avg_vehnt_cast_bill = avg_vehnt_cast / 1000000000
+        col9.metric("Average veHNT Cast", f"{avg_vehnt_cast_bill:,.2f}B")
