@@ -8,6 +8,7 @@ import pandas as pd
 # Column 5: Proxy Name
 # Column 6: Voted Via
 
+
 def top_n_voting_power (df, top_n):
     df["Vote Power"] = df["Vote Power"].str.replace(',', '') # Replaces the ',' characters in the 'Vote Power' data column with white space (removes them) to allow the data to be converted to numbers and evaluated
 
@@ -57,3 +58,30 @@ def hip_dashboard_metrics(hip_df):
     #top_passed_category = passed_categories.idxmax() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.idxmax.html
     
     return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast#, top_passed_category
+
+def voting_power_concentration(df):
+    df["Vote Power"] = pd.to_numeric(df["Vote Power"], errors="coerce")
+    
+    total_vote_power = df["Vote Power"].sum()
+
+    top_5_wallets = df.nlargest(5, "Vote Power")
+    top_5_vote_power_sum = top_5_wallets["Vote Power"].sum()
+    top_5 = (top_5_vote_power_sum / total_vote_power) * 100
+
+    top_10_wallets = df.nlargest(10, "Vote Power")
+    top_10_vote_power_sum = top_10_wallets["Vote Power"].sum()
+    top_10 = (top_10_vote_power_sum / total_vote_power) * 100
+
+    top_20_wallets = df.nlargest(20, "Vote Power")
+    top_20_vote_power_sum = top_20_wallets["Vote Power"].sum()
+    top_20 = (top_20_vote_power_sum / total_vote_power) * 100
+
+    top_50_wallets = df.nlargest(50, "Vote Power")
+    top_50_vote_power_sum = top_50_wallets["Vote Power"].sum()
+    top_50 = (top_50_vote_power_sum / total_vote_power) * 100
+
+    top_100_wallets = df.nlargest(100, "Vote Power")
+    top_100_vote_power_sum = top_100_wallets["Vote Power"].sum()
+    top_100 = (top_100_vote_power_sum / total_vote_power) * 100
+
+    return top_5, top_10, top_20, top_50, top_100
