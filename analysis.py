@@ -30,17 +30,17 @@ def hip_dashboard_metrics(hip_df):
     
     withdrawn_hips = (hip_df['Outcome'].str.strip().str.lower() == 'withdrawn').sum()
     
-    approval_rate = passed_hips / (rejected_hips + withdrawn_hips)
+    approval_rate = (passed_hips / hip_total) * 100
     
-    rejection_rate = rejected_hips / (passed_hips + withdrawn_hips)
+    rejection_rate = (rejected_hips / hip_total) * 100
     
-    withdrawal_rate = withdrawn_hips / (passed_hips + rejected_hips)
+    withdrawal_rate = (withdrawn_hips / hip_total) * 100
     
     met_quorum_hips = (hip_df['Quorum met?'].str.strip().str.lower() == 'y').sum()
     
     not_met_quorum_hips = (hip_df['Quorum met?'].str.strip().str.lower() == 'n').sum()
     
-    quorum_success_rate = met_quorum_hips / not_met_quorum_hips
+    quorum_success_rate = (met_quorum_hips / hip_total) * 100
     
     hip_df['Vote margin (% yes)'] = (hip_df['Vote margin (% yes)'].str.replace('%', ''))
     
