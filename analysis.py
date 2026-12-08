@@ -23,18 +23,37 @@ def top_n_voting_power (df, top_n):
 
 def hip_dashboard_metrics(hip_df):
     hip_total = len(hip_df['HIP #'])
-    passed_hips = (hip_df['Outcome'].strip().lower() == 'passed').sum()
-    rejected_hips = (hip_df['Outcome'].strip().lower() == 'fail').sum()
-    withdrawn_hips = (hip_df['Outcome'].strip().lower() == 'withdrawn').sum()
+    
+    passed_hips = (hip_df['Outcome'].str.strip().str.lower() == 'pass').sum()
+    
+    rejected_hips = (hip_df['Outcome'].str.strip().str.lower() == 'fail').sum()
+    
+    withdrawn_hips = (hip_df['Outcome'].str.strip().str.lower() == 'withdrawn').sum()
+    
     approval_rate = passed_hips / (rejected_hips + withdrawn_hips)
+    
     rejection_rate = rejected_hips / (passed_hips + withdrawn_hips)
+    
     withdrawal_rate = withdrawn_hips / (passed_hips + rejected_hips)
-    met_quorum_hips = (hip_df['Quorum met?'].strip().lower() == 'y').sum()
-    not_met_quorum_hips = (hip_df['Quorum met?'].strip().lower() == 'n').sum()
+    
+    met_quorum_hips = (hip_df['Quorum met?'].str.strip().str.lower() == 'y').sum()
+    
+    not_met_quorum_hips = (hip_df['Quorum met?'].str.strip().str.lower() == 'n').sum()
+    
     quorum_success_rate = met_quorum_hips / not_met_quorum_hips
-    avg_vote_margin = hip_df['Vote margin (% yes)'].mean()
-    median_vote_margin = hip_df['Vote margin (% yes)'].median()
-    total_vehnt_cast = hip_df['Total veHNT cast'].sum()
-    avg_vehnt_cast = hip_df['Total veHNT cast'].mean()
-    passed_categories = (hip_df['Outcome'].strip().lower() == 'passed'.groupby('Topic category').size().sort_values(ascending=False)) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.size.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
-    top_passed_category = passed_categories.idxmax() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.idxmax.html
+    
+    hip_df['Vote margin (% yes)'] = (hip_df['Vote margin (% yes)'].str.replace('%', ''))
+    
+    avg_vote_margin = pd.to_numeric(hip_df['Vote margin (% yes)']).mean()
+    
+    median_vote_margin = pd.to_numeric(hip_df['Vote margin (% yes)']).median()
+    
+    total_vehnt_cast = pd.to_numeric(hip_df['Total veHNT cast']).sum()
+    
+    avg_vehnt_cast = pd.to_numeric(hip_df['Total veHNT cast']).mean()
+    
+    #passed_categories = (hip_df[hip_df['Outcome'].str.strip().str.lower() == 'passed'].groupby('Topic category').size().sort_values(ascending=False)) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.size.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
+    
+    #top_passed_category = passed_categories.idxmax() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.idxmax.html
+    
+    return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast#, top_passed_category

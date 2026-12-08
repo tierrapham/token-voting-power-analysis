@@ -39,5 +39,27 @@ def display_results(top_n, top_n_df, top_percent):
 
     st.divider() # Divides sections on the website
 
-def display_hip_dashboard(hip_metrics):
-    None
+def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
+    with st.container(border=True):
+        st.subheader("Helium Governance")
+        st.caption("Governance overview and voting analytics")
+
+        st.write("1. Governance Summary")
+
+        col1, col2 = st.columns(2)
+        with col1.container(border=True):
+            st.metric("**Total HIPs**", hip_total)
+        with col2.container(border=True):
+            st.metric("**Approval Rate**", f"{approval_rate:.2f}%")
+
+        col3, col4 = st.columns(2)
+        with col3.container(border=True):
+            st.metric("**Quorum Success Rate**", f"{quorum_success_rate:.2f}%")
+        with col4.container(border=True):
+            st.metric("**Average Vote Margin**", f"{avg_vote_margin:.2f}%")
+
+        st.write("2. Proposal Outcomes")
+        col5, col6, col7 = st.columns(3)
+        col5.markdown(f":green[**{passed_hips}**]") # Used information from: https://docs.streamlit.io/develop/api-reference/text/st.markdown
+        col6.markdown(f":red[**{rejected_hips}**]")
+        col7.markdown(f":gray[**{withdrawn_hips}**]")
