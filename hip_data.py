@@ -58,3 +58,8 @@ def clean_hip_data(hip_df):
     hip_df = hip_df.dropna(axis=1, how='all')
     hip_df = hip_df.drop_duplicates() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
     return hip_df
+
+def get_wallet_hip_data(hip_df):
+    wallet_hips = [98, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 113, 114, 116, 117, 118, 119, 122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 137, 138, 139, 140, 141, 142, 143, 144, 147, 148, 149, 150]
+    wallet_hip_data = hip_df[hip_df['HIP #'].isin(wallet_hips)]
+    return wallet_hip_data
