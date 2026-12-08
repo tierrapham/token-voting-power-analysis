@@ -38,3 +38,6 @@ def display_results(top_n, top_n_df, top_percent):
         st.write(f"{top_percent:.2f}% of total voting power belongs to the top {top_n} wallets.")
 
     st.divider() # Divides sections on the website
+
+def display_hip_dashboard(hip_metrics):
+    None
