@@ -4,6 +4,11 @@ from interface import *
 
 display_intro_message()
 hip_files = get_files()
+orig_hip_df = load_hip_data()
+hip_df = clean_hip_data(orig_hip_df)
+print(hip_df)
+hip_metrics = ()
+display_hip_dashboard(hip_metrics)
 hip_selection, top_n = get_user_selection()
 df = load_selected_data(hip_files, hip_selection)
 df, top_n_df, top_percent = top_n_voting_power (df, top_n)
