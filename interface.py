@@ -1,5 +1,7 @@
 import streamlit as st
 import plotly.graph_objects as go
+import pandas as pd
+import plotly.express as px
 
 def display_intro_message():
     # Website title and introduction message
@@ -38,7 +40,6 @@ def display_results(top_n, top_n_df, top_percent):
     else:
         st.write(f"{top_percent:.2f}% of total voting power belongs to the top {top_n} wallets.")
 
-    st.divider() # Divides sections on the website
 
 def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
     with st.container(border=True):
@@ -98,3 +99,24 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         col8.metric("Total veHNT Cast", f"{total_vehnt_cast_trill:,.2f}T")
         avg_vehnt_cast_bill = avg_vehnt_cast / 1000000000
         col9.metric("Average veHNT Cast", f"{avg_vehnt_cast_bill:,.2f}B")
+
+def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_50, top_100):
+    st.subheader(f"{hip_selection} Voting Power Distribution")
+
+    top_concentration_power = pd.DataFrame (
+        {
+            "Top Concentration Power": [f"{top_5:.2f}%", f"{top_10:.2f}%", f"{top_20:.2f}%", f"{top_50:.2f}%", f"{top_100:.2f}%"]
+        },
+        index= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"],
+    )
+    st.table(top_concentration_power)
+
+def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
+    fig = px.bar(x= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"], y=[top_5, top_10, top_20, top_50, top_100],
+                color=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"],
+                labels= {
+                    "x": "Wallet Groups",
+                    "y": "Voting Power Concentration (%)"
+                },
+                height=400)
+    st.plotly_chart(fig)
