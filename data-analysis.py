@@ -17,3 +17,7 @@ display_results(top_n, top_n_df, top_percent)
 top_5, top_10, top_20, top_50, top_100 = voting_power_concentration(df)
 display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_50, top_100)
 voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100)
+
+topic_categories_df = governance_by_topic_category (wallet_hip_data)
+
+display_governance_by_topic_category(topic_categories_df)
