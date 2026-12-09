@@ -104,3 +104,48 @@ def governance_by_topic_category (wallet_hip_data):
         topic_categories.loc[category, 'Withdrawn'] = 0
     print(topic_categories)
     return topic_categories
+
+def nakamoto_coefficient(hip_file):
+    hip_file = hip_file.sort_values(by="Percentage", ascending=False) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
+    cumulative_percent = hip_file["Percentage"].cumsum()
+    nakamoto = (cumulative_percent < 50).sum() + 1
+
+    if nakamoto <= 1:
+        interpretation = "There is extremely high voting power concentration. A single wallet controls at least 50% of voting power."
+    elif nakamoto <= 3:
+        interpretation = "There is very high voting power concentration. Three or fewer wallets control at least 50% of voting power."
+    elif nakamoto <= 5:
+        interpretation = "There is high voting power concentration."
+    elif nakamoto <= 10:
+        interpretation = "There is moderate voting power concentration."
+    elif nakamoto <= 20:
+        interpretation = "There is relatively low voting power concentration."
+    else:
+        interpretation = "There is low voting power concentration. A large number of wallets are needed to reach 50% of voting power."
+    return nakamoto, interpretation
+
+def gini_coefficient(hip_file):
+    hip_file = hip_file.sort_values(by="Vote Power", ascending=True)
+
+    total_voting_weight = hip_file["Vote Power"].sum()
+    n = len(hip_file["Vote Power"])
+
+    total = 0
+    for i in range (1, n + 1):
+        total = total + (i * hip_file["Vote Power"].iloc[i - 1])
+
+    gini = ((2 * total) / (n * total_voting_weight)) - ((n + 1) / n)
+    
+    if gini == 0:
+        interpretation = "There is complete equality in voting power."
+    elif gini <= 0.20:
+        interpretation = "There is very low inequality in voting power."
+    elif gini <= 0.40:
+        interpretation = "There is relatively low inequality in voting power."
+    elif gini <= 0.60:
+        interpretation = "There is moderate inequality in voting power."
+    elif gini <= 0.80:
+        interpretation = "There is high inequality in voting power."
+    else:
+        interpretation = "There is very high inequality in voting power."
+    return gini, interpretation
