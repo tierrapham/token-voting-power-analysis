@@ -29,17 +29,18 @@ def display_intro_message():
     st.divider() # Divides sections on the website
 
 def get_user_selection():
-    st.subheader("Top N Wallets:") # A subheader for the Top N Wallets section
-    hip_selection = st.selectbox("Select one:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"]) # Creates a selection box for the user to select the proposal voting data they wish to analyze
-    top_n = st.number_input("Select the number N of top wallets to display:", 1, 100) # Creates a number input feature to allow the user to determine the top N wallets for their chosen proposal they wish to analyze
+    st.header("HIP Analyzer") # A subheader for the Top N Wallets section
+    hip_selection = st.selectbox("Select a HIP to Analyze:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"]) # Creates a selection box for the user to select the proposal voting data they wish to analyze
 
-    return hip_selection, top_n
+    st.subheader("Top N Wallet Data")
+
+    return hip_selection
 
 def display_results(top_n, top_n_df, top_percent):
     st.dataframe(top_n_df) #Showcase a dataframe visualization of the top N wallets
 
     # Alters the verbage of the total percentage message depending on the number of top wallets chosen by the user
-    st.subheader("Top N Voting Power Share:")
+    st.write("**Top N Voting Power Share:**")
     if top_n == 1:
         st.write(f"{top_percent:.2f}% of total voting power belongs to the top wallet.")
     else:
@@ -47,9 +48,10 @@ def display_results(top_n, top_n_df, top_percent):
 
 
 def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
+    st.divider()
+    st.header("Helium Governance")
     with st.container(border=True):
-        st.subheader("Helium Governance")
-        st.caption("Governance overview and voting analytics")
+        st.subheader("Governance Overview and Voting Analytics")
 
         st.write("1. Governance Summary")
         col1, col2 = st.columns(2)
@@ -151,3 +153,11 @@ def display_governance_by_topic_category(top_cat_metrics):
     
     st.plotly_chart(fig)
     st.table(top_cat_metrics, border='horizontal')
+def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation):
+    with st.container(border=True):
+        st.subheader("Decentralization Metrics")
+        col1, col2 = st.columns(2)
+        col1.metric("Nakamoto Coefficient", nakamoto)
+        col1.caption(nm_interpretation)
+        col2.metric("Gini Coefficient", f"{gini:.2f}")
+        col2.caption(gini_interpretation)
