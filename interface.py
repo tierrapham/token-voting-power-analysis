@@ -5,9 +5,9 @@ import plotly.express as px
 
 def display_intro_message():
     # Website title and introduction message
-    st.title("Top N Wallet Voting Power Analyzer")
-    st.write("Welcome to the Top N Wallet Voting Power Analyzer.")
-    st.write("This application will analyze wallet-level voting data, rank wallets according to their voting power, and calculate the percentage of total voting power represented by the top N wallets.")
+    st.title("Helium Governance Analyzer")
+    st.write("Welcome to the Helium Governance Analyzer.")
+    st.write("This application analyzes wallet-level voting power distribution and Helium governance.")
 
     # Describes the data included in each file to the user
     st.header("About the Data:")
