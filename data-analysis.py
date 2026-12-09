@@ -41,4 +41,6 @@ gini, gini_interpretation = gini_coefficient(df)
 
 display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation)
 
-hip1, hip2 = get_hip_comparison_files(hip_df)
+hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2 = get_hip_comparison_files(hip_df, wallet_files)
+
+display_two_hip_comparison(hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2)
