@@ -47,6 +47,9 @@ def get_files():
 
 def load_selected_data (hip_files, hip_selection):
     df = pd.read_csv(hip_files[hip_selection]) # Reads the HIP file chosen by the user
+
+    df = df.dropna(axis=1, how='all')
+
     return df
 
 def load_hip_data():
