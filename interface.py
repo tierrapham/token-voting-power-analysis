@@ -18,8 +18,6 @@ def display_intro_message():
     - *choices* -- The voting option selected by the owner
     - *vote power* -- The amount of voting power the owner's vote holds
     - *percentage* -- The percentage of total voting power represented by the owner's vote
-    - *proxy name* -- The name of the proxy
-    - *voted via* -- The method by which the owner cast the vote
     """)
 
     st.markdown("""
