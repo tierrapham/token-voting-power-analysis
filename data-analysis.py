@@ -40,3 +40,5 @@ nakamoto, nm_interpretation = nakamoto_coefficient(df)
 gini, gini_interpretation = gini_coefficient(df)
 
 display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation)
+
+hip1, hip2 = get_hip_comparison_files(hip_df)
