@@ -21,6 +21,11 @@ def display_intro_message():
     - *proxy name* -- The name of the proxy
     - *voted via* -- The method by which the owner cast the vote
     """)
+
+    st.markdown("""
+    HIPs included in the analyzer:
+    - 98, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 113, 114, 116, 117, 118, 119, 122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 137, 138, 139, 140, 141, 142, 143, 144, 147, 148, 149, 150
+    """)
     st.divider() # Divides sections on the website
 
 def get_user_selection():
@@ -90,8 +95,19 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
             orientation='h',
             marker=dict(color='gray')
         )) # Used information from: https://plotly.com/python/horizontal-bar-charts/
-        fig.update_layout(barmode='stack')
-        st.plotly_chart(fig, height=250)
+        fig.update_layout(barmode='stack',
+        height=75,
+        showlegend=True,
+        xaxis=dict(visible=False, range=[0,100]),
+        yaxis=dict(visible=False),
+        margin=dict(l=10, r=10, t=10, b=30),
+        legend=dict(
+            orientation='h',
+            x=0.5,
+            xanchor='center',
+            y=-0.3)
+        )
+        st.plotly_chart(fig)
 
         st.write("3. Voting Participation")
         col8, col9 = st.columns(2)
@@ -109,14 +125,29 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
         },
         index= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"],
     )
-    st.table(top_concentration_power)
+    st.table(top_concentration_power, border='horizontal')
 
 def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     fig = px.bar(x= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"], y=[top_5, top_10, top_20, top_50, top_100],
-                color=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"],
+                text_auto=True,
                 labels= {
                     "x": "Wallet Groups",
                     "y": "Voting Power Concentration (%)"
                 },
-                height=400)
+                height=400) # Used information from: https://plotly.com/python/bar-charts/
     st.plotly_chart(fig)
+
+def display_governance_by_topic_category(top_cat_metrics):
+    st.subheader("Governance by Topic Categories")
+    top_cat_metrics.index.name = "Categories"
+
+    fig = px.histogram(top_cat_metrics, x=top_cat_metrics.index, y=["Passed", "Rejected", "Withdrawn"],
+             barmode='group',
+             height=400,
+             labels={
+                 "x": "Categories",
+                 "value": "HIP Outcomes"
+             }) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.index.html#pandas.DataFrame.index
+    
+    st.plotly_chart(fig)
+    st.table(top_cat_metrics, border='horizontal')
