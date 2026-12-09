@@ -53,11 +53,7 @@ def hip_dashboard_metrics(hip_df):
     
     avg_vehnt_cast = pd.to_numeric(hip_df['Total veHNT cast']).mean()
     
-    #passed_categories = (hip_df[hip_df['Outcome'].str.strip().str.lower() == 'passed'].groupby('Topic category').size().sort_values(ascending=False)) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.size.html and https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
-    
-    #top_passed_category = passed_categories.idxmax() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.idxmax.html
-    
-    return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast#, top_passed_category
+    return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast
 
 def voting_power_concentration(df):
     df["Vote Power"] = pd.to_numeric(df["Vote Power"], errors="coerce")
@@ -85,3 +81,26 @@ def voting_power_concentration(df):
     top_100 = (top_100_vote_power_sum / total_vote_power) * 100
 
     return top_5, top_10, top_20, top_50, top_100
+
+def governance_by_topic_category (wallet_hip_data):
+    passed_hips = wallet_hip_data.loc[wallet_hip_data['Outcome'].str.strip().str.lower() == 'pass', 'Topic category'].value_counts()
+    print(passed_hips)
+
+    rejected_hips = wallet_hip_data.loc[wallet_hip_data['Outcome'].str.strip().str.lower() == 'fail', 'Topic category'].value_counts()
+    print(rejected_hips)
+
+    categories = []
+    for item in wallet_hip_data["Topic category"]:
+        if item not in categories:
+            categories.append(item)
+
+    topic_categories = pd.DataFrame (index=categories, columns=['Passed', 'Rejected', 'Withdrawn']) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame
+
+    for category in categories:
+        topic_categories.loc[category, 'Passed'] = (passed_hips.get(category, 0)) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.get.html#pandas.DataFrame.get
+        
+        topic_categories.loc[category, 'Rejected'] = (rejected_hips.get(category, 0))
+
+        topic_categories.loc[category, 'Withdrawn'] = 0
+    print(topic_categories)
+    return topic_categories
