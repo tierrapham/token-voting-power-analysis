@@ -20,7 +20,7 @@ def top_n_voting_power (df, top_n):
 
     top_percent = (top_n_vote_power/total_vote_power)*100 #Determines the total percentage of voting power that belongs to the top N wallets (there is also a 'Percentage' column that is very helpful in simply expressing the percentage of total voting power belonging to each voting record. However, after comparing the two methods (using the sum of the 'Percentage' column; and manually calculating the percentage by summing the top N wallets voting power, the total overall voting power, and dividing the two) it was observed that the two values were not always exact equivalents. It seems that the 'Percentage' column may be filled with pre-rounded decimals causing slight value differences. Therefore, to ensure the most accurate values and findings, the manual calculation method was chosen)
 
-    return df, top_n_df, top_percent
+    return top_n_df, top_percent
 
 def hip_dashboard_metrics(hip_df):
     hip_total = len(hip_df['HIP #'])
@@ -56,7 +56,8 @@ def hip_dashboard_metrics(hip_df):
     return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast
 
 def voting_power_concentration(df):
-    df["Vote Power"] = pd.to_numeric(df["Vote Power"], errors="coerce")
+    df = df.copy()
+    df["Vote Power"] = pd.to_numeric(df["Vote Power"].astype(str).str.replace(',', '', regex=False), errors="coerce")
     
     total_vote_power = df["Vote Power"].sum()
 
@@ -149,3 +150,18 @@ def gini_coefficient(hip_file):
     else:
         interpretation = "There is very high inequality in voting power."
     return gini, interpretation
+
+def get_comparison_hip_governance_metrics(hip_gov_data):
+    vote_date = hip_gov_data["date"].iloc[0]
+    outcome = hip_gov_data["Outcome"].iloc[0]
+    category = hip_gov_data["Topic category"].iloc[0]
+    vote_margin = hip_gov_data["Vote margin (% yes)"].iloc[0]
+    quorum = hip_gov_data["Quorum met?"].iloc[0]
+    if quorum.lower() == "Y".lower():
+        quorum = "Yes"
+    elif quorum.lower() == "N".lower():
+        quorum = "No"
+    else:
+        quorum = "N/A"
+    vehnt_cast = hip_gov_data["Total veHNT cast"].iloc[0]
+    return vote_date, outcome, category, vote_margin, quorum, vehnt_cast

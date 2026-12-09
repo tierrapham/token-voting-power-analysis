@@ -173,92 +173,94 @@ def get_hip_comparison_files(hip_files, wallet_data):
     hip1_gov_data = hip_files.loc[hip_files["HIP #"] == hip1_num]
     hip2_gov_data = hip_files.loc[hip_files["HIP #"] == hip2_num]
     wallet_data_1 = pd.read_csv(wallet_data[hip1_selection])
+    wallet_data_1 = wallet_data_1.dropna(axis=1, how='all')
     wallet_data_2 = pd.read_csv(wallet_data[hip2_selection])
-
+    wallet_data_2 = wallet_data_2.dropna(axis=1, how='all')
     return hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2
 
-def display_two_hip_comparison(hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2):
+def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast, hip2_selection, hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast):
     st.divider()
     st.header("HIP Comparison")
-    hip1_vote_date = hip1_gov_data["date"].iloc[0]
-    hip1_outcome = hip1_gov_data["Outcome"].iloc[0]
-    hip1_category = hip1_gov_data["Topic category"].iloc[0]
-    hip1_vote_margin = hip1_gov_data["Vote margin (% yes)"].iloc[0]
-    hip1_quorum = hip1_gov_data["Quorum met?"].iloc[0]
-    if hip1_quorum.lower() == "Y".lower():
-        hip1_quorum = "Yes"
-    elif hip1_quorum.lower() == "N".lower():
-        hip1_quorum = "No"
-    else:
-        hip1_quorum = "N/A"
-    hip1_vehnt_cast = hip1_gov_data["Total veHNT cast"].iloc[0]
+    # hip1_vote_date = hip1_gov_data["date"].iloc[0]
+    # hip1_outcome = hip1_gov_data["Outcome"].iloc[0]
+    # hip1_category = hip1_gov_data["Topic category"].iloc[0]
+    # hip1_vote_margin = hip1_gov_data["Vote margin (% yes)"].iloc[0]
+    # hip1_quorum = hip1_gov_data["Quorum met?"].iloc[0]
+    # if hip1_quorum.lower() == "Y".lower():
+    #     hip1_quorum = "Yes"
+    # elif hip1_quorum.lower() == "N".lower():
+    #     hip1_quorum = "No"
+    # else:
+    #     hip1_quorum = "N/A"
+    # hip1_vehnt_cast = hip1_gov_data["Total veHNT cast"].iloc[0]
 
-    wallet_data_1["Vote Power"] = pd.to_numeric(wallet_data_1["Vote Power"], errors="coerce")
-    hip1_total_vote_power = wallet_data_1["Vote Power"].sum()
-    hip1_top_5_wallets = wallet_data_1.nlargest(5, "Vote Power")
-    hip1_top_5_vote_power_sum = hip1_top_5_wallets["Vote Power"].sum()
-    hip1_top5 = (hip1_top_5_vote_power_sum / hip1_total_vote_power) * 100
+    # wallet_data_1["Vote Power"] = pd.to_numeric(wallet_data_1["Vote Power"], errors="coerce")
+    # hip1_total_vote_power = wallet_data_1["Vote Power"].sum()
+    # hip1_top_5_wallets = wallet_data_1.nlargest(5, "Vote Power")
+    # hip1_top_5_vote_power_sum = hip1_top_5_wallets["Vote Power"].sum()
+    # hip1_top5 = (hip1_top_5_vote_power_sum / hip1_total_vote_power) * 100
 
-    hip1_top_10_wallets = wallet_data_1.nlargest(10, "Vote Power")
-    hip1_top_10_vote_power_sum = hip1_top_10_wallets["Vote Power"].sum()
-    hip1_top10 = (hip1_top_10_vote_power_sum / hip1_total_vote_power) * 100
+    # hip1_top_10_wallets = wallet_data_1.nlargest(10, "Vote Power")
+    # hip1_top_10_vote_power_sum = hip1_top_10_wallets["Vote Power"].sum()
+    # hip1_top10 = (hip1_top_10_vote_power_sum / hip1_total_vote_power) * 100
 
-    hip1_top_20_wallets = wallet_data_1.nlargest(20, "Vote Power")
-    hip1_top_20_vote_power_sum = hip1_top_20_wallets["Vote Power"].sum()
-    hip1_top20 = (hip1_top_10_vote_power_sum / hip1_total_vote_power) * 100
+    # hip1_top_20_wallets = wallet_data_1.nlargest(20, "Vote Power")
+    # hip1_top_20_vote_power_sum = hip1_top_20_wallets["Vote Power"].sum()
+    # hip1_top20 = (hip1_top_20_vote_power_sum / hip1_total_vote_power) * 100
 
-    hip1_top_50_wallets = wallet_data_1.nlargest(50, "Vote Power")
-    hip1_top_50_vote_power_sum = hip1_top_50_wallets["Vote Power"].sum()
-    hip1_top50 = (hip1_top_50_vote_power_sum / hip1_total_vote_power) * 100
+    # hip1_top_50_wallets = wallet_data_1.nlargest(50, "Vote Power")
+    # hip1_top_50_vote_power_sum = hip1_top_50_wallets["Vote Power"].sum()
+    # hip1_top50 = (hip1_top_50_vote_power_sum / hip1_total_vote_power) * 100
 
-    hip1_top_100_wallets = wallet_data_1.nlargest(100, "Vote Power")
-    hip1_top_100_vote_power_sum = hip1_top_100_wallets["Vote Power"].sum()
-    hip1_top100 = (hip1_top_100_vote_power_sum / hip1_total_vote_power) * 100
-
-
-    hip2_vote_date = hip2_gov_data["date"].iloc[0]
-    hip2_outcome = hip2_gov_data["Outcome"].iloc[0]
-    hip2_category = hip2_gov_data["Topic category"].iloc[0]
-    hip2_vote_margin = hip2_gov_data["Vote margin (% yes)"].iloc[0]
-    hip2_quorum = hip2_gov_data["Quorum met?"].iloc[0]
-    if hip2_quorum.lower() == "Y".lower():
-        hip2_quorum = "Yes"
-    elif hip2_quorum.lower() == "N".lower():
-        hip2_quorum = "No"
-    else:
-        hip2_quorum = "N/A"
-    hip2_vehnt_cast = hip2_gov_data["Total veHNT cast"].iloc[0]
+    # hip1_top_100_wallets = wallet_data_1.nlargest(100, "Vote Power")
+    # hip1_top_100_vote_power_sum = hip1_top_100_wallets["Vote Power"].sum()
+    # hip1_top100 = (hip1_top_100_vote_power_sum / hip1_total_vote_power) * 100
 
 
-    wallet_data_2["Vote Power"] = pd.to_numeric(wallet_data_2["Vote Power"], errors="coerce")
-    hip2_total_vote_power = wallet_data_2["Vote Power"].sum()
-    hip2_top_5_wallets = wallet_data_2.nlargest(5, "Vote Power")
-    hip2_top_5_vote_power_sum = hip2_top_5_wallets["Vote Power"].sum()
-    hip2_top5 = (hip2_top_5_vote_power_sum / hip2_total_vote_power) * 100
+    # hip2_vote_date = hip2_gov_data["date"].iloc[0]
+    # hip2_outcome = hip2_gov_data["Outcome"].iloc[0]
+    # hip2_category = hip2_gov_data["Topic category"].iloc[0]
+    # hip2_vote_margin = hip2_gov_data["Vote margin (% yes)"].iloc[0]
+    # hip2_quorum = hip2_gov_data["Quorum met?"].iloc[0]
+    # if hip2_quorum.lower() == "Y".lower():
+    #     hip2_quorum = "Yes"
+    # elif hip2_quorum.lower() == "N".lower():
+    #     hip2_quorum = "No"
+    # else:
+    #     hip2_quorum = "N/A"
+    # hip2_vehnt_cast = hip2_gov_data["Total veHNT cast"].iloc[0]
+
+
+    # wallet_data_2["Vote Power"] = pd.to_numeric(wallet_data_2["Vote Power"], errors="coerce")
+    # hip2_total_vote_power = wallet_data_2["Vote Power"].sum()
+    # hip2_top_5_wallets = wallet_data_2.nlargest(5, "Vote Power")
+    # hip2_top_5_vote_power_sum = hip2_top_5_wallets["Vote Power"].sum()
+    # hip2_top5 = (hip2_top_5_vote_power_sum / hip2_total_vote_power) * 100
     
-    hip2_top_10_wallets = wallet_data_2.nlargest(10, "Vote Power")
-    hip2_top_10_vote_power_sum = hip2_top_10_wallets["Vote Power"].sum()
-    hip2_top10 = (hip2_top_10_vote_power_sum / hip2_total_vote_power) * 100
+    # hip2_top_10_wallets = wallet_data_2.nlargest(10, "Vote Power")
+    # hip2_top_10_vote_power_sum = hip2_top_10_wallets["Vote Power"].sum()
+    # hip2_top10 = (hip2_top_10_vote_power_sum / hip2_total_vote_power) * 100
     
-    hip2_top_20_wallets = wallet_data_2.nlargest(20, "Vote Power")
-    hip2_top_20_vote_power_sum = hip2_top_20_wallets["Vote Power"].sum()
-    hip2_top20 = (hip2_top_20_vote_power_sum / hip2_total_vote_power) * 100
+    # hip2_top_20_wallets = wallet_data_2.nlargest(20, "Vote Power")
+    # hip2_top_20_vote_power_sum = hip2_top_20_wallets["Vote Power"].sum()
+    # hip2_top20 = (hip2_top_20_vote_power_sum / hip2_total_vote_power) * 100
     
-    hip2_top_50_wallets = wallet_data_2.nlargest(50, "Vote Power")
-    hip2_top_50_vote_power_sum = hip2_top_50_wallets["Vote Power"].sum()
-    hip2_top50 = (hip2_top_50_vote_power_sum / hip2_total_vote_power) * 100
+    # hip2_top_50_wallets = wallet_data_2.nlargest(50, "Vote Power")
+    # hip2_top_50_vote_power_sum = hip2_top_50_wallets["Vote Power"].sum()
+    # hip2_top50 = (hip2_top_50_vote_power_sum / hip2_total_vote_power) * 100
     
-    hip2_top_100_wallets = wallet_data_2.nlargest(100, "Vote Power")
-    hip2_top_100_vote_power_sum = hip2_top_100_wallets["Vote Power"].sum()
-    hip2_top100 = (hip2_top_100_vote_power_sum / hip2_total_vote_power) * 100
+    # hip2_top_100_wallets = wallet_data_2.nlargest(100, "Vote Power")
+    # hip2_top_100_vote_power_sum = hip2_top_100_wallets["Vote Power"].sum()
+    # hip2_top100 = (hip2_top_100_vote_power_sum / hip2_total_vote_power) * 100
 
     with st.container(border=True):
-        hips_data = {f"{hip1_selection}": [hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast], f"{hip2_selection}": [hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast]} 
-        comparison = pd.DataFrame(data=hips_data, index=["Date", "Outcome", "Topic Category", "Vote Margin", "Quorum Met?", "Total veHNT Cast"])
+        hips_data = {hip1_selection: [hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast], hip2_selection: [hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast]} 
+        comparison = pd.DataFrame(data=hips_data, index=["Date", "Outcome", "Topic Category", "Vote Margin (% Yes)", "Quorum Met?", "Total veHNT Cast"])
         comparison = comparison.astype(str)
         st.table(comparison)
 
-        top_n_data = {f"{hip1_selection}": [hip1_top5, hip1_top10, hip1_top20, hip1_top50, hip1_top100], f"{hip2_selection}": [hip2_top5, hip2_top10, hip2_top20, hip2_top50, hip2_top100]}
+def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
+        top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
         top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
         top_comparison = top_comparison.astype(str)
         st.table(top_comparison)
