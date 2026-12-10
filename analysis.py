@@ -107,6 +107,7 @@ def governance_by_topic_category (wallet_hip_data):
     return topic_categories
 
 def nakamoto_coefficient(hip_file):
+    hip_file = hip_file.copy()
     hip_file = hip_file.sort_values(by="Percentage", ascending=False) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
     cumulative_percent = hip_file["Percentage"].cumsum()
     nakamoto = (cumulative_percent < 50).sum() + 1
@@ -126,6 +127,9 @@ def nakamoto_coefficient(hip_file):
     return nakamoto, interpretation
 
 def gini_coefficient(hip_file):
+    hip_file = hip_file.copy()
+    hip_file["Vote Power"] = pd.to_numeric(hip_file["Vote Power"].astype(str).str.replace(',', '', regex=False), errors="coerce")
+    
     hip_file = hip_file.sort_values(by="Vote Power", ascending=True)
 
     total_voting_weight = hip_file["Vote Power"].sum()
@@ -165,3 +169,13 @@ def get_comparison_hip_governance_metrics(hip_gov_data):
         quorum = "N/A"
     vehnt_cast = hip_gov_data["Total veHNT cast"].iloc[0]
     return vote_date, outcome, category, vote_margin, quorum, vehnt_cast
+
+def avg_vote_margin_over_time (hip_df):
+    hip_df = hip_df.copy()
+    hip_df["date"] = pd.to_datetime(hip_df["date"], errors= "coerce", format="%m/%d/%y") # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html#pandas.to_datetime
+
+    hip_df["Vote margin (% yes)"] = pd.to_numeric(hip_df["Vote margin (% yes)"].astype(str).str.replace("%", ""), errors="coerce")
+    hip_df = hip_df.sort_values(by="date", ascending=True)
+    monthly_avg = hip_df.groupby(hip_df["date"].dt.to_period("M"))["Vote margin (% yes)"].mean() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html#pandas.Series.dt.to_period
+
+    return monthly_avg
