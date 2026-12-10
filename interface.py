@@ -236,14 +236,15 @@ def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcom
 
         col19, col20, col21 = st.columns(3)
         col19.write("**Total veHNT Cast**")
-        col20.write(f"{hip1_vehnt_cast}")
-        col21.write(f"{hip2_vehnt_cast}")
+        col20.write(f"{hip1_vehnt_cast:,.2f}")
+        col21.write(f"{hip2_vehnt_cast:,.2f}")
 
 
 def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
         top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
         top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
         st.table(top_comparison, border='horizontal')
+        
 
         fig = px.bar(top_comparison, x=top_comparison.index, y=[hip1_selection, hip2_selection], text_auto=True, barmode="group", labels= {
             "x": "Top N",
