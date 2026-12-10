@@ -27,7 +27,7 @@ def display_intro_message():
     st.divider() # Divides sections on the website
 
 def get_user_selection():
-    st.header("HIP Analyzer") # A subheader for the Top N Wallets section
+    st.title("HIP Analyzer") # A subheader for the Top N Wallets section
     st.caption("Explore individual Helium Improvement Proposals (HIPs) to analyze the top wallets, voting power distribution, and decentralization.")
     st.write("")
 
@@ -58,9 +58,10 @@ def display_results(top_n, top_n_df, top_percent):
 
 
 def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
-    st.divider()
     st.header("Helium Governance")
     st.caption("Explore Helium governance trends through voting analytics, average vote margins over time, and proposal outcomes across different topic categories.")
+    st.write("")
+    st.write("")
     with st.container(border=True):
         st.subheader("Governance Overview and Voting Analytics")
 
@@ -177,8 +178,7 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
         col2.caption(gini_interpretation)
 
 def get_hip_comparison_files(hip_files, wallet_data):
-    st.divider()
-    st.header("HIP Comparison")
+    st.title("HIP Comparison")
     st.caption("Compare proposals side-by-side through key metrics to evaluate differences in voter participation and decentralization.")
     col1, col2 = st.columns(2)
     with col1:
