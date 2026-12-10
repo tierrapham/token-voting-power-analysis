@@ -33,7 +33,11 @@ display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpr
 
 hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast = hip_dashboard_metrics(filtered_hip_df_wallet) 
 
+monthly_averages = avg_vote_margin_over_time (hip_df)
+
 display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast)
+
+display_avg_vote_margin_over_time(monthly_averages)
 
 topic_categories_df = governance_by_topic_category (filtered_hip_df_wallet)
 
@@ -53,5 +57,10 @@ display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, h
 
 display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100)
 
-hip1_nakamoto, hip1_nm_interpretation = nakamoto_coefficient(selected_hip_df)
-hip1_gini, hip1_gini_interpretation = gini_coefficient(selected_hip_df)
+hip1_nakamoto, hip1_nm_interpretation = nakamoto_coefficient(wallet_data_1)
+hip1_gini, hip1_gini_interpretation = gini_coefficient(wallet_data_1)
+
+hip2_nakamoto, hip2_nm_interpretation = nakamoto_coefficient(wallet_data_2)
+hip2_gini, hip2_gini_interpretation = gini_coefficient(wallet_data_2)
+
+display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation)
