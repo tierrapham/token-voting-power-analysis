@@ -10,6 +10,7 @@ import pandas as pd
 
 
 def top_n_voting_power (df, top_n):
+    df = df.copy()
     df["Vote Power"] = df["Vote Power"].str.replace(',', '') # Replaces the ',' characters in the 'Vote Power' data column with white space (removes them) to allow the data to be converted to numbers and evaluated
 
     df["Vote Power"] = pd.to_numeric(df["Vote Power"], errors="coerce") # Converts the data in the 'Vote Power' column into numeric values
