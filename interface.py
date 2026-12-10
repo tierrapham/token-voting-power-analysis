@@ -66,35 +66,34 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
 
         st.write("2. Proposal Outcomes")
         col5, col6, col7 = st.columns(3)
-        col5.markdown(f":green[**{passed_hips}**]") # Used information from: https://docs.streamlit.io/develop/api-reference/text/st.markdown
+        col5.write(f"**{passed_hips}**") # Used information from: https://docs.streamlit.io/develop/api-reference/text/st.markdown
         col5.write("Passed")
-        col6.markdown(f":red[**{rejected_hips}**]")
+        col6.write(f"**{rejected_hips}**")
         col6.write("Rejected")
-        col7.markdown(f":gray[**{withdrawn_hips}**]")
+        col7.write(f"**{withdrawn_hips}**")
         col7.write("Withdrawn")
         fig = go.Figure()
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[approval_rate],
             name='Passed',
-            orientation='h',
-            marker=dict(
-                color='green')
-        ))
+            orientation='h'))
+            #marker=dict(color='green')
+    
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[rejection_rate],
             name='Rejected',
-            orientation='h',
-            marker=dict(color='red')
-        ))
+            orientation='h')),
+            #marker=dict(color='red')
+    
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[withdrawal_rate],
             name='Withdrawn',
-            orientation='h',
-            marker=dict(color='gray')
-        )) # Used information from: https://plotly.com/python/horizontal-bar-charts/
+            orientation='h'))
+            #marker=dict(color='gray')
+         # Used information from: https://plotly.com/python/horizontal-bar-charts/
         fig.update_layout(barmode='stack',
         height=75,
         showlegend=True,
@@ -161,6 +160,8 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
         col2.caption(gini_interpretation)
 
 def get_hip_comparison_files(hip_files, wallet_data):
+    st.divider()
+    st.header("HIP Comparison")
     col1, col2 = st.columns(2)
     with col1:
         hip1_selection = st.selectbox("Select First HIP:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"])
@@ -174,96 +175,50 @@ def get_hip_comparison_files(hip_files, wallet_data):
     hip2_gov_data = hip_files.loc[hip_files["HIP #"] == hip2_num]
     wallet_data_1 = pd.read_csv(wallet_data[hip1_selection])
     wallet_data_1 = wallet_data_1.dropna(axis=1, how='all')
+    wallet_data_1["Vote Power"] = pd.to_numeric(
+    wallet_data_1["Vote Power"].astype(str).str.replace(",", "", regex=False), errors="coerce")
     wallet_data_2 = pd.read_csv(wallet_data[hip2_selection])
     wallet_data_2 = wallet_data_2.dropna(axis=1, how='all')
+    wallet_data_2["Vote Power"] = pd.to_numeric(
+    wallet_data_2["Vote Power"].astype(str).str.replace(",", "", regex=False), errors="coerce")
     return hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2
 
 def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast, hip2_selection, hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast):
-    st.divider()
-    st.header("HIP Comparison")
-    # hip1_vote_date = hip1_gov_data["date"].iloc[0]
-    # hip1_outcome = hip1_gov_data["Outcome"].iloc[0]
-    # hip1_category = hip1_gov_data["Topic category"].iloc[0]
-    # hip1_vote_margin = hip1_gov_data["Vote margin (% yes)"].iloc[0]
-    # hip1_quorum = hip1_gov_data["Quorum met?"].iloc[0]
-    # if hip1_quorum.lower() == "Y".lower():
-    #     hip1_quorum = "Yes"
-    # elif hip1_quorum.lower() == "N".lower():
-    #     hip1_quorum = "No"
-    # else:
-    #     hip1_quorum = "N/A"
-    # hip1_vehnt_cast = hip1_gov_data["Total veHNT cast"].iloc[0]
-
-    # wallet_data_1["Vote Power"] = pd.to_numeric(wallet_data_1["Vote Power"], errors="coerce")
-    # hip1_total_vote_power = wallet_data_1["Vote Power"].sum()
-    # hip1_top_5_wallets = wallet_data_1.nlargest(5, "Vote Power")
-    # hip1_top_5_vote_power_sum = hip1_top_5_wallets["Vote Power"].sum()
-    # hip1_top5 = (hip1_top_5_vote_power_sum / hip1_total_vote_power) * 100
-
-    # hip1_top_10_wallets = wallet_data_1.nlargest(10, "Vote Power")
-    # hip1_top_10_vote_power_sum = hip1_top_10_wallets["Vote Power"].sum()
-    # hip1_top10 = (hip1_top_10_vote_power_sum / hip1_total_vote_power) * 100
-
-    # hip1_top_20_wallets = wallet_data_1.nlargest(20, "Vote Power")
-    # hip1_top_20_vote_power_sum = hip1_top_20_wallets["Vote Power"].sum()
-    # hip1_top20 = (hip1_top_20_vote_power_sum / hip1_total_vote_power) * 100
-
-    # hip1_top_50_wallets = wallet_data_1.nlargest(50, "Vote Power")
-    # hip1_top_50_vote_power_sum = hip1_top_50_wallets["Vote Power"].sum()
-    # hip1_top50 = (hip1_top_50_vote_power_sum / hip1_total_vote_power) * 100
-
-    # hip1_top_100_wallets = wallet_data_1.nlargest(100, "Vote Power")
-    # hip1_top_100_vote_power_sum = hip1_top_100_wallets["Vote Power"].sum()
-    # hip1_top100 = (hip1_top_100_vote_power_sum / hip1_total_vote_power) * 100
-
-
-    # hip2_vote_date = hip2_gov_data["date"].iloc[0]
-    # hip2_outcome = hip2_gov_data["Outcome"].iloc[0]
-    # hip2_category = hip2_gov_data["Topic category"].iloc[0]
-    # hip2_vote_margin = hip2_gov_data["Vote margin (% yes)"].iloc[0]
-    # hip2_quorum = hip2_gov_data["Quorum met?"].iloc[0]
-    # if hip2_quorum.lower() == "Y".lower():
-    #     hip2_quorum = "Yes"
-    # elif hip2_quorum.lower() == "N".lower():
-    #     hip2_quorum = "No"
-    # else:
-    #     hip2_quorum = "N/A"
-    # hip2_vehnt_cast = hip2_gov_data["Total veHNT cast"].iloc[0]
-
-
-    # wallet_data_2["Vote Power"] = pd.to_numeric(wallet_data_2["Vote Power"], errors="coerce")
-    # hip2_total_vote_power = wallet_data_2["Vote Power"].sum()
-    # hip2_top_5_wallets = wallet_data_2.nlargest(5, "Vote Power")
-    # hip2_top_5_vote_power_sum = hip2_top_5_wallets["Vote Power"].sum()
-    # hip2_top5 = (hip2_top_5_vote_power_sum / hip2_total_vote_power) * 100
-    
-    # hip2_top_10_wallets = wallet_data_2.nlargest(10, "Vote Power")
-    # hip2_top_10_vote_power_sum = hip2_top_10_wallets["Vote Power"].sum()
-    # hip2_top10 = (hip2_top_10_vote_power_sum / hip2_total_vote_power) * 100
-    
-    # hip2_top_20_wallets = wallet_data_2.nlargest(20, "Vote Power")
-    # hip2_top_20_vote_power_sum = hip2_top_20_wallets["Vote Power"].sum()
-    # hip2_top20 = (hip2_top_20_vote_power_sum / hip2_total_vote_power) * 100
-    
-    # hip2_top_50_wallets = wallet_data_2.nlargest(50, "Vote Power")
-    # hip2_top_50_vote_power_sum = hip2_top_50_wallets["Vote Power"].sum()
-    # hip2_top50 = (hip2_top_50_vote_power_sum / hip2_total_vote_power) * 100
-    
-    # hip2_top_100_wallets = wallet_data_2.nlargest(100, "Vote Power")
-    # hip2_top_100_vote_power_sum = hip2_top_100_wallets["Vote Power"].sum()
-    # hip2_top100 = (hip2_top_100_vote_power_sum / hip2_total_vote_power) * 100
-
-    with st.container(border=True):
-        hips_data = {hip1_selection: [hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast], hip2_selection: [hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast]} 
-        comparison = pd.DataFrame(data=hips_data, index=["Date", "Outcome", "Topic Category", "Vote Margin (% Yes)", "Quorum Met?", "Total veHNT Cast"])
-        comparison = comparison.astype(str)
-        st.table(comparison)
+    hips_data = {hip1_selection: [hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast], hip2_selection: [hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast]} 
+    comparison = pd.DataFrame(data=hips_data, index=["Date", "Outcome", "Topic Category", "Vote Margin (% Yes)", "Quorum Met?", "Total veHNT Cast"])
+    comparison = comparison.astype(str)
+    st.table(comparison)
 
 def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
         top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
         top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
-        top_comparison = top_comparison.astype(str)
         st.table(top_comparison)
 
-        fig = px.bar(top_comparison, x=top_comparison.index, y=top_comparison.columns, text_auto=True)
+        fig = px.bar(top_comparison, x=top_comparison.index, y=[hip1_selection, hip2_selection], text_auto=True, barmode="group", labels= {
+            "x": "Top N",
+            "value": "Concentration",
+            "variable": "HIP"
+        })
+
+        fig.update_layout(
+            xaxis_title = "Top N",
+            yaxis_title = "Concentration (%)",
+            legend_title = "HIP"
+        )
         st.plotly_chart(fig)
+
+def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation):
+
+    nm_gini_data = {hip1_selection: [hip1_nakamoto, hip1_gini], hip2_selection: [hip2_nakamoto, hip2_gini]}
+
+    nm_gini_comparison = pd.DataFrame(data=nm_gini_data, index=["Nakamoto Coefficient", "Gini Coefficient"])
+    st.table(nm_gini_comparison)
+
+def display_avg_vote_margin_over_time(monthly_averages):
+    monthly_averages.index = pd.to_datetime(
+    monthly_averages.index.astype(str))
+    fig = px.line(monthly_averages, x=monthly_averages.index, y=monthly_averages.values, labels= {
+        "x": "Year",
+        "y": "Average 'Yes' Votes (%)"
+    })
+    st.plotly_chart(fig)
