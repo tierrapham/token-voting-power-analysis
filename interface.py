@@ -520,6 +520,7 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
         st.write("")
         st.write("")
 
+        # Compare Nakamoto coefficients to determine which HIP has greater voting power concentration.
         if hip1_nakamoto < hip2_nakamoto:
             string1 = "HIP 1 has a lower Nakamoto coefficient than HIP 2, meaning it requires fewer participants to reach the threshold of voting power and therefore has greater voting power concentration. "
         elif hip1_nakamoto > hip2_nakamoto:
@@ -527,6 +528,7 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
         else:
             string1 = "Both HIPs have the same Nakamoto coefficient, indicating an equal level of concentration in terms of the number of participants needed to reach the voting threshold. "
 
+        # Compare Gini coefficients to determine which HIP has more equal voting power distribution.
         if hip1_gini < hip2_gini:
             string2 = "HIP 1 has a lower Gini coefficient than HIP 2, indicating a more equal distribution of voting power."
         elif hip1_gini > hip2_gini:
@@ -534,7 +536,7 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
         else:
             string2 = "Both HIPs have the same Gini coefficient, indicating an equal distribution of voting power."
 
-        # Display interpretation
+        # Display the combined interpretation of both decentralization metrics.
         st.write(string1 + string2)
 
 
@@ -547,13 +549,19 @@ def display_avg_vote_margin_over_time(monthly_averages):
     Returns:
         None.
     '''
-    monthly_averages.index = pd.to_datetime(
-    monthly_averages.index.astype(str))
+
+    # Convert the index to datetime format so it can be used as the chart's x-axis.
+    monthly_averages.index = pd.to_datetime(monthly_averages.index.astype(str))
+
+    # Create a line chart to show changes in average voting percentages over time.
     fig = px.line(monthly_averages, x=monthly_averages.index, y=monthly_averages.values, labels= {
         "x": "Year",
         "y": "Average 'Yes' Votes (%)"
     })
+    
     st.plotly_chart(fig)
+
+    # Explain what the chart represents to the user.
     st.caption("A visual representation of how the average percentage of 'Yes' votes changes over time")
     st.write("")
     st.write("")
