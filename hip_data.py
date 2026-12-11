@@ -1,4 +1,3 @@
-import csv
 import pandas as pd
 
 def get_files():
@@ -14,6 +13,8 @@ def get_files():
               'HIP 98') and each value is the relative file path to its
               corresponding voting breakdown CSV file.
     '''
+
+    # Associates each available HIP selection with its corresponding voting breakdown CSV file.
     hip_files = {"HIP 98": 'hip_records/hip_98__mobile_subdao_quality_of_service_requirements_vote_breakdown.csv',
                 "HIP 101": 'hip_records/hip_101__equalizing_poc_rewards_across_wi-fi_and_cbrs_vote_breakdown.csv',
                 "HIP 102": 'hip_records/hip_102__helium_educational_lns_-_unrewarded_trial_network_vote_breakdown.csv',
@@ -54,6 +55,7 @@ def get_files():
                 "HIP 149": 'hip_records/hip-149__helium_utility_and_emissions_realignment_vote_breakdown (1).csv',
                 "HIP 150": 'hip_records/hip-150__mobile_deployer_prioritization_vote_breakdown (1).csv'
     }
+
     return hip_files
 
 def load_selected_data (hip_files, hip_selection):
@@ -66,8 +68,11 @@ def load_selected_data (hip_files, hip_selection):
     Returns:
         pandas.DataFrame: A DataFrame containing the selected HIP's voting data, with columns that are entirely empty removed.
     '''
-    df = pd.read_csv(hip_files[hip_selection]) # Reads the HIP file chosen by the user
 
+    # Reads the CSV file associated with the HIP selected by the user.
+    df = pd.read_csv(hip_files[hip_selection])
+
+    # Removes columns containing only missing values.
     df = df.dropna(axis=1, how='all')
 
     return df
@@ -81,11 +86,19 @@ def load_hip_data():
     Returns:
         pandas.DataFrame: A cleaned DataFrame containing the HIP proposal information, with empty rows, empty columns, and duplicate records removed.
     '''
+
+    # Reads the main HIP inventory CSV file.
     hip_df = pd.read_csv('hip_inventory_70-150.csv')
 
+    # Removes rows containing only missing values.
     hip_df = hip_df.dropna(axis=0, how='all') # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html
+
+    # Removes columns containing only missing values.
     hip_df = hip_df.dropna(axis=1, how='all')
+
+    # Removes duplicate records from the DataFrame.
     hip_df = hip_df.drop_duplicates() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
+
     return hip_df
 
 def get_wallet_hip_data(hip_df):
@@ -98,6 +111,11 @@ def get_wallet_hip_data(hip_df):
     Returns:
         pandas.DataFrame: A filtered DataFrame containing only the HIP proposals for which wallet voting data is available.
     '''
+
+    # List of HIP proposal numbers for which wallet voting breakdown data is available.
     wallet_hips = [98, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 113, 114, 116, 117, 118, 119, 122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 137, 138, 139, 140, 141, 142, 143, 144, 147, 148, 149, 150]
+
+    # Filters the main HIP DataFrame to retain only proposals with available wallet voting data.
     wallet_hip_data = hip_df[hip_df['HIP #'].isin(wallet_hips)]
+    
     return wallet_hip_data
