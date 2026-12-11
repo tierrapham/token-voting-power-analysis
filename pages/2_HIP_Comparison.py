@@ -28,4 +28,4 @@ hip1_gini, hip1_gini_interpretation = gini_coefficient(wallet_data_1)
 hip2_nakamoto, hip2_nm_interpretation = nakamoto_coefficient(wallet_data_2)
 hip2_gini, hip2_gini_interpretation = gini_coefficient(wallet_data_2)
 
-display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation)
+display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_gini, hip2_selection, hip2_nakamoto, hip2_gini)

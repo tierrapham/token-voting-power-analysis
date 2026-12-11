@@ -102,11 +102,8 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         - approval_rate (float): Percentage of proposals passed.
         - rejection_rate (float): Percentage of proposals rejected.
         - withdrawal_rate (float): Percentage of proposals withdrawn.
-        - met_quorum_hips (int): Number of proposals that met quorum.
-        - not_met_quorum_hips (int): Number of proposals that did not meet quorum.
         - quorum_success_rate (float): Percentage of proposals that met quorum.
         - avg_vote_margin (float): Average voting margin.
-        - median_vote_margin (float): Median voting margin.
         - total_vehnt_cast (float): Total veHNT cast across proposals.
         - avg_vehnt_cast (float): Average veHNT cast per proposal.
 
@@ -167,7 +164,7 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
             y=['HIP Outcomes'],
             x=[rejection_rate],
             name='Rejected',
-            orientation='h')),
+            orientation='h'))
     
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
@@ -454,31 +451,31 @@ def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_to
         None.
     '''
 
-        # Organize the concentration values for both HIPs into a dictionary.
-        top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
+    # Organize the concentration values for both HIPs into a dictionary.
+    top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
 
-        # Create a DataFrame with each top-N group as an index.
-        top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
-        
-        st.table(top_comparison, border='horizontal')
-        
-        # Create a grouped bar chart to compare concentration across both HIPS.
-        fig = px.bar(top_comparison, x=top_comparison.index, y=[hip1_selection, hip2_selection], text_auto=True, barmode="group", labels= {
-            "x": "Top N",
-            "value": "Concentration",
-            "variable": "HIP"
-        })
+    # Create a DataFrame with each top-N group as an index.
+    top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
     
-        # Set the axis and legend titles.
-        fig.update_layout(
-            xaxis_title = "Top N",
-            yaxis_title = "Concentration (%)",
-            legend_title = "HIP"
-        )
-        
-        st.plotly_chart(fig)
+    st.table(top_comparison, border='horizontal')
+    
+    # Create a grouped bar chart to compare concentration across both HIPS.
+    fig = px.bar(top_comparison, x=top_comparison.index, y=[hip1_selection, hip2_selection], text_auto=True, barmode="group", labels= {
+        "x": "Top N",
+        "value": "Concentration",
+        "variable": "HIP"
+    })
 
-def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation):
+    # Set the axis and legend titles.
+    fig.update_layout(
+        xaxis_title = "Top N",
+        yaxis_title = "Concentration (%)",
+        legend_title = "HIP"
+    )
+    
+    st.plotly_chart(fig)
+
+def display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_gini, hip2_selection, hip2_nakamoto, hip2_gini):
     ''' Displays and interprets decentralization metrics for two HIPs, presenting the Nakamoto and Gini coefficients side by side, followed by a comparison explaining which HIP has greater voting power concentration and which has a more equal distribution of voting power.
 
     Args:
@@ -514,8 +511,8 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
         # Displays the gini coefficient for both HIPs
         col7, col8, col9 = st.columns(3)
         col7.write("**Gini Coefficient**")
-        col8.write(f"**{hip1_gini:.2f}%**")
-        col9.write(f"**{hip2_gini:.2f}%**")
+        col8.write(f"**{hip1_gini:.2f}**")
+        col9.write(f"**{hip2_gini:.2f}**")
 
         st.write("")
         st.write("")
