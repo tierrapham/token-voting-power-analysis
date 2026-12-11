@@ -3,6 +3,17 @@ import pandas as pd
 
 def get_files():
     # A dictionary to associate each HIP selection with the correct file pathway
+    '''Creates a dictionary, mapping each HIP proposal selection to its corresponding
+    CSV file path.
+
+    Args:
+        None.
+
+    Returns:
+        dict: A dictionary where each key is a HIP proposal identifier (ex:
+              'HIP 98') and each value is the relative file path to its
+              corresponding voting breakdown CSV file.
+    '''
     hip_files = {"HIP 98": 'hip_records/hip_98__mobile_subdao_quality_of_service_requirements_vote_breakdown.csv',
                 "HIP 101": 'hip_records/hip_101__equalizing_poc_rewards_across_wi-fi_and_cbrs_vote_breakdown.csv',
                 "HIP 102": 'hip_records/hip_102__helium_educational_lns_-_unrewarded_trial_network_vote_breakdown.csv',
@@ -46,6 +57,15 @@ def get_files():
     return hip_files
 
 def load_selected_data (hip_files, hip_selection):
+    ''' Loads the wallet voting data for the selected HIP proposal from its CSV file.
+
+    Args:
+        hip_files (dict): A dictionary mapping HIP proposal identifiers to their corresponding CSV file paths.
+        hip_selection (str): The selected HIP proposal identifier (ex: 'HIP 98').
+
+    Returns:
+        pandas.DataFrame: A DataFrame containing the selected HIP's voting data, with columns that are entirely empty removed.
+    '''
     df = pd.read_csv(hip_files[hip_selection]) # Reads the HIP file chosen by the user
 
     df = df.dropna(axis=1, how='all')
@@ -53,6 +73,14 @@ def load_selected_data (hip_files, hip_selection):
     return df
 
 def load_hip_data():
+    '''Loads and cleans HIP data from the main CSV file by removing rows and columns with only missing values and/or duplicates.
+
+    Args:
+        None.
+    
+    Returns:
+        pandas.DataFrame: A cleaned DataFrame containing the HIP proposal inventory, with empty rows, empty columns, and duplicate records removed.
+    '''
     hip_df = pd.read_csv('hip_inventory_70-150.csv')
 
     hip_df = hip_df.dropna(axis=0, how='all') # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html
@@ -61,6 +89,15 @@ def load_hip_data():
     return hip_df
 
 def get_wallet_hip_data(hip_df):
+    ''' Filters the main HIP proposal data file to include only proposals with
+    available wallet voting data.
+
+    Args:
+        hip_df (pandas.DataFrame): The DataFrame containing the main HIP proposal data.
+
+    Returns:
+        pandas.DataFrame: A filtered DataFrame containing only the HIP proposals for which wallet voting data is available.
+    '''
     wallet_hips = [98, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 113, 114, 116, 117, 118, 119, 122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 137, 138, 139, 140, 141, 142, 143, 144, 147, 148, 149, 150]
     wallet_hip_data = hip_df[hip_df['HIP #'].isin(wallet_hips)]
     return wallet_hip_data
