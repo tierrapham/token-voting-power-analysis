@@ -132,10 +132,8 @@ def governance_by_topic_category (wallet_hip_data):
         pandas.DataFrame: A summary DataFrame that showcases the unique HIP categories along with the counts for passed, rejected, and withdrawn proposals in each category.
     '''
     passed_hips = wallet_hip_data.loc[wallet_hip_data['Outcome'].str.strip().str.lower() == 'pass', 'Topic category'].value_counts()
-    print(passed_hips)
 
     rejected_hips = wallet_hip_data.loc[wallet_hip_data['Outcome'].str.strip().str.lower() == 'fail', 'Topic category'].value_counts()
-    print(rejected_hips)
 
     categories = []
     for item in wallet_hip_data["Topic category"]:
@@ -150,7 +148,6 @@ def governance_by_topic_category (wallet_hip_data):
         topic_categories.loc[category, 'Rejected'] = (rejected_hips.get(category, 0))
 
         topic_categories.loc[category, 'Withdrawn'] = 0
-    print(topic_categories)
     return topic_categories
 
 def nakamoto_coefficient(hip_file):
@@ -242,7 +239,6 @@ def get_comparison_hip_governance_metrics(hip_gov_data):
             - vehnt_cast: Total amount of veHNT cast on the proposal.
     '''
     vote_date = hip_gov_data["date"].iloc[0]
-    print(type(vote_date))
     outcome = hip_gov_data["Outcome"].iloc[0]
     category = hip_gov_data["Topic category"].iloc[0]
     vote_margin = hip_gov_data["Vote margin (% yes)"].iloc[0]
