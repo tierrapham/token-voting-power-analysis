@@ -1,15 +1,17 @@
 import pandas as pd
 
-# Each row represents a voting record
-# Column 1: Owner
-# Coulmn 2: Choices
-# Column 3: Vote Power
-# Column 4: Percentage
-# Column 5: Proxy Name
-# Column 6: Voted Via
-
-
 def top_n_voting_power (df, top_n):
+    ''' Identifies the top N wallets with the highest voting power and calculates their combined percentage of the total voting power.
+
+    Args:
+        df (pandas.DataFrame):  A DataFrame containing the selected HIP's voting data.
+        top_n (int): The number of wallets to include in the analysis.
+
+    Returns:
+        tuple: A tuple containing the following metrics:
+            - top_n_df: DataFrame containing the top N wallets.
+            - top_percent: Percentage of total voting power held by the top N wallets.
+    '''
     df = df.copy()
     df["Vote Power"] = df["Vote Power"].str.replace(',', '') # Replaces the ',' characters in the 'Vote Power' data column with white space (removes them) to allow the data to be converted to numbers and evaluated
 
@@ -24,6 +26,29 @@ def top_n_voting_power (df, top_n):
     return top_n_df, top_percent
 
 def hip_dashboard_metrics(hip_df):
+    ''' Calculates key governance metrics (proposal outcomes, quorum participation, voting margins, and veHNT participation) for the HIP proposal dashboard.
+
+    Args:
+        hip_df (pandas.DataFrame): A DataFrame containing HIP proposal information with columns:'HIP #', 'Outcome', 'Quorum met?', 'Vote margin (% yes)', and 'Total veHNT cast'.
+
+    Returns:
+        tuple: A tuple containing the following metrics:
+            - hip_total (int): Total number of HIP proposals.
+            - passed_hips (int): Number of proposals that passed.
+            - rejected_hips (int): Number of proposals that failed.
+            - withdrawn_hips (int): Number of withdrawn proposals.
+            - approval_rate (float): Percentage of proposals passed.
+            - rejection_rate (float): Percentage of proposals rejected.
+            - withdrawal_rate (float): Percentage of proposals withdrawn.
+            - met_quorum_hips (int): Number of proposals that met quorum.
+            - not_met_quorum_hips (int): Number of proposals that did not meet quorum.
+            - quorum_success_rate (float): Percentage of proposals that met quorum.
+            - avg_vote_margin (float): Average voting margin.
+            - median_vote_margin (float): Median voting margin.
+            - total_vehnt_cast (float): Total veHNT cast across proposals.
+            - avg_vehnt_cast (float): Average veHNT cast per proposal.
+    '''
+    hip_df = hip_df.copy()
     hip_total = len(hip_df['HIP #'])
     
     passed_hips = (hip_df['Outcome'].str.strip().str.lower() == 'pass').sum()
@@ -57,6 +82,19 @@ def hip_dashboard_metrics(hip_df):
     return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, met_quorum_hips, not_met_quorum_hips, quorum_success_rate, avg_vote_margin, median_vote_margin, total_vehnt_cast, avg_vehnt_cast
 
 def voting_power_concentration(df):
+    ''' Measures the concentration of voting power among the largest wallets by calculating the combined percentage of total voting power controlled by the top 5, 10, 20, 50, and 100 wallets.
+
+    Args:
+        df (pandas.DataFrame): A DataFrame containing wallet voting records.
+
+    Returns:
+        tuple: A tuple containing the following metrics:
+            - top_5 (float): Percentage of voting power held by the top 5 wallets.
+            - top_10 (float): Percentage of voting power held by the top 10 wallets.
+            - top_20 (float): Percentage of voting power held by the top 20 wallets.
+            - top_50 (float): Percentage of voting power held by the top 50 wallets.
+            - top_100 (float): Percentage of voting power held by the top 100 wallets.
+    '''
     df = df.copy()
     df["Vote Power"] = pd.to_numeric(df["Vote Power"].astype(str).str.replace(',', '', regex=False), errors="coerce")
     
@@ -85,6 +123,14 @@ def voting_power_concentration(df):
     return top_5, top_10, top_20, top_50, top_100
 
 def governance_by_topic_category (wallet_hip_data):
+    ''' Categorizes HIP governance outcomes according to their topic categories, calculates the number of passed and rejected proposals within each topic category, and creates a summary DataFrame displaying the results.
+
+    Args:
+        wallet_hip_data (pandas.DataFrame): A DataFrame containing HIP proposal information for proposals with available wallet voting data.
+
+    Returns:
+        pandas.DataFrame: A summary DataFrame that showcases the unique HIP categories along with the counts for passed, rejected, and withdrawn proposals in each category.
+    '''
     passed_hips = wallet_hip_data.loc[wallet_hip_data['Outcome'].str.strip().str.lower() == 'pass', 'Topic category'].value_counts()
     print(passed_hips)
 
@@ -108,6 +154,16 @@ def governance_by_topic_category (wallet_hip_data):
     return topic_categories
 
 def nakamoto_coefficient(hip_file):
+    ''' Calculates the Nakamoto coefficient (the minimum number of wallets required to collectively control at least 50% of total voting power) to measure voting power concentration. It also provides a qualitative interpretation of the resulting concentration level.
+
+    Args:
+        hip_file (pandas.DataFrame): A DataFrame containing wallet voting records.
+
+    Returns:
+        tuple: A tuple containing the following data:
+            - nakamoto (int): The minimum number of wallets required to control at least 50% of total voting power.
+            - interpretation (str): A qualitative description of voting power concentration based on the calculated coefficient.
+    '''
     hip_file = hip_file.copy()
     hip_file = hip_file.sort_values(by="Percentage", ascending=False) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html
     cumulative_percent = hip_file["Percentage"].cumsum()
@@ -128,6 +184,19 @@ def nakamoto_coefficient(hip_file):
     return nakamoto, interpretation
 
 def gini_coefficient(hip_file):
+    ''' Sorts wallets by voting power and calculates the Gini coefficient to evaluate how evenly voting power is distributed. It also provides a qualitative interpretation of the resulting level of inequality.
+
+    Args:
+        hip_file (pandas.DataFrame): A DataFrame containing wallet voting records.
+
+    Returns:
+        tuple: A tuple containing the following data:
+            - gini (float): The calculated Gini coefficient, where values
+              closer to 0 indicate greater equality and values closer
+              to 1 indicate greater inequality.
+            - interpretation (str): A qualitative description of voting
+              power inequality based on the calculated coefficient.
+    '''
     hip_file = hip_file.copy()
     hip_file["Vote Power"] = pd.to_numeric(hip_file["Vote Power"].astype(str).str.replace(',', '', regex=False), errors="coerce")
     
@@ -157,6 +226,21 @@ def gini_coefficient(hip_file):
     return gini, interpretation
 
 def get_comparison_hip_governance_metrics(hip_gov_data):
+    ''' Retrieves the proposal's voting date, outcome, topic category, voting margin, quorum status, and total veHNT cast for comparison.
+    It also standardizes the quorum status into a more readable format.
+
+    Args:
+        hip_gov_data (pandas.DataFrame): A DataFrame containing a single row of governance information for the respective selected HIP proposal
+
+    Returns:
+        tuple: A tuple containing the following metrics:
+            - vote_date: Date of the proposal vote.
+            - outcome: The proposal's voting outcome.
+            - category: The proposal's topic category.
+            - vote_margin: The percentage voting margin.
+            - quorum (str): The quorum status, standardized as 'Yes', 'No', or 'N/A'.
+            - vehnt_cast: Total amount of veHNT cast on the proposal.
+    '''
     vote_date = hip_gov_data["date"].iloc[0]
     outcome = hip_gov_data["Outcome"].iloc[0]
     category = hip_gov_data["Topic category"].iloc[0]
@@ -172,11 +256,21 @@ def get_comparison_hip_governance_metrics(hip_gov_data):
     return vote_date, outcome, category, vote_margin, quorum, vehnt_cast
 
 def avg_vote_margin_over_time (hip_df):
-    hip_df = hip_df.copy()
-    hip_df["date"] = pd.to_datetime(hip_df["date"], errors= "coerce", format="%m/%d/%y") # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html#pandas.to_datetime
+    ''' Calculates the average HIP voting margin for each month.
 
-    hip_df["Vote margin (% yes)"] = pd.to_numeric(hip_df["Vote margin (% yes)"].astype(str).str.replace("%", ""), errors="coerce")
+    Args:
+        hip_df (pandas.DataFrame): A DataFrame containing HIP proposal information.
+
+    Returns:
+        pandas.Series: A Series containing the average voting margin for each month, indexed by monthly periods in chronological order.
+    '''
+    hip_df = hip_df.copy()
+    hip_df["date"] = pd.to_datetime(hip_df["date"], errors= "coerce", format="%m/%d/%y") # Converts proposal dates into datetime values
+    # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html#pandas.to_datetime
+
+    hip_df["Vote margin (% yes)"] = pd.to_numeric(hip_df["Vote margin (% yes)"].astype(str).str.replace("%", ""), errors="coerce") # Converts voting margins into numeric values
     hip_df = hip_df.sort_values(by="date", ascending=True)
-    monthly_avg = hip_df.groupby(hip_df["date"].dt.to_period("M"))["Vote margin (% yes)"].mean() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html#pandas.Series.dt.to_period
+    monthly_avg = hip_df.groupby(hip_df["date"].dt.to_period("M"))["Vote margin (% yes)"].mean() # Groups proposals by month and calculates the average voting margin for each month
+    # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html#pandas.Series.dt.to_period
 
     return monthly_avg
