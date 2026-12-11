@@ -76,7 +76,7 @@ def display_results(top_n, top_n_df, top_percent):
     st.write("")
 
     # Displays the top N wallet records in a table that is stretched to fill the full width of its parent container
-    st.dataframe(top_n_df, hide_index=True, use_container_width=True)
+    st.dataframe(top_n_df, hide_index=True, width="stretch")
 
     st.write("")
     st.write("")
