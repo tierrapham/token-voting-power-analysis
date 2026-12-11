@@ -188,11 +188,8 @@ def gini_coefficient(hip_file):
 
     Returns:
         tuple: A tuple containing the following data:
-            - gini (float): The calculated Gini coefficient, where values
-              closer to 0 indicate greater equality and values closer
-              to 1 indicate greater inequality.
-            - interpretation (str): A qualitative description of voting
-              power inequality based on the calculated coefficient.
+            - gini (float): The calculated Gini coefficient, where values closer to 0 indicate greater equality and values closer to 1 indicate greater inequality.
+            - interpretation (str): A qualitative description of voting power inequality based on the calculated coefficient.
     '''
     hip_file = hip_file.copy()
     hip_file["Vote Power"] = pd.to_numeric(hip_file["Vote Power"].astype(str).str.replace(',', '', regex=False), errors="coerce")
