@@ -79,7 +79,7 @@ def load_hip_data():
         None.
     
     Returns:
-        pandas.DataFrame: A cleaned DataFrame containing the HIP proposal inventory, with empty rows, empty columns, and duplicate records removed.
+        pandas.DataFrame: A cleaned DataFrame containing the HIP proposal information, with empty rows, empty columns, and duplicate records removed.
     '''
     hip_df = pd.read_csv('hip_inventory_70-150.csv')
 

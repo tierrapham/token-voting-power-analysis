@@ -242,6 +242,7 @@ def get_comparison_hip_governance_metrics(hip_gov_data):
             - vehnt_cast: Total amount of veHNT cast on the proposal.
     '''
     vote_date = hip_gov_data["date"].iloc[0]
+    print(type(vote_date))
     outcome = hip_gov_data["Outcome"].iloc[0]
     category = hip_gov_data["Topic category"].iloc[0]
     vote_margin = hip_gov_data["Vote margin (% yes)"].iloc[0]

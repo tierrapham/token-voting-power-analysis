@@ -4,6 +4,15 @@ import pandas as pd
 import plotly.express as px
 
 def display_intro_message():
+    ''' Displays the application title, introduction, and information about the voting data and HIPs included in the analyzer
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    '''
+
     # Website title and introduction message
     st.title("Helium Governance Analyzer")
     st.write("Welcome to the Helium Governance Analyzer.")
@@ -27,6 +36,14 @@ def display_intro_message():
     st.divider() # Divides sections on the website
 
 def get_user_selection():
+    ''' Displays the HIP Analyzer selection menu and allows users to select which HIP's voting data they want to analyze.
+
+    Args:
+        None.
+
+    Returns:
+        hip_selection (str): The HIP selected by the user.
+    '''
     st.title("HIP Analyzer") # A subheader for the Top N Wallets section
     st.caption("Explore individual Helium Improvement Proposals (HIPs) to analyze the top wallets, voting power distribution, and decentralization.")
     st.write("")
@@ -41,6 +58,16 @@ def get_user_selection():
     return hip_selection
 
 def display_results(top_n, top_n_df, top_percent):
+    ''' Displays a table/DataFrame of the top N wallets and a metric showing their combined percentage of total voting power.
+
+    Args:
+        top_n (int): Number of top wallets selected by the user.
+        top_n_df (DataFrame): DataFrame containing the top N wallets.
+        top_percent (float): Percentage of total voting power held by the top N wallets.
+        
+    Returns:
+        None.
+    '''
     st.write("")
     st.dataframe(top_n_df, hide_index=True, use_container_width=True) #Showcase a dataframe visualization of the top N wallets
 
@@ -57,7 +84,28 @@ def display_results(top_n, top_n_df, top_percent):
             st.write("")
 
 
-def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):#, top_passed_category):
+def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):
+    ''' Displays the overall Helium governance dashboard, including governance statistics, proposal outcomes, and voting participation.
+
+    Args:
+        - hip_total (int): Total number of HIP proposals.
+        - passed_hips (int): Number of proposals that passed.
+        - rejected_hips (int): Number of proposals that failed.
+        - withdrawn_hips (int): Number of withdrawn proposals.
+        - approval_rate (float): Percentage of proposals passed.
+        - rejection_rate (float): Percentage of proposals rejected.
+        - withdrawal_rate (float): Percentage of proposals withdrawn.
+        - met_quorum_hips (int): Number of proposals that met quorum.
+        - not_met_quorum_hips (int): Number of proposals that did not meet quorum.
+        - quorum_success_rate (float): Percentage of proposals that met quorum.
+        - avg_vote_margin (float): Average voting margin.
+        - median_vote_margin (float): Median voting margin.
+        - total_vehnt_cast (float): Total veHNT cast across proposals.
+        - avg_vehnt_cast (float): Average veHNT cast per proposal.
+
+    Returns:
+        None.
+    '''
     st.header("Helium Governance")
     st.caption("Explore Helium governance trends through voting analytics, average vote margins over time, and proposal outcomes across different topic categories.")
     st.write("")
@@ -130,6 +178,20 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         col9.metric("Average veHNT Cast", f"{avg_vehnt_cast_bill:,.2f}B")
 
 def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_50, top_100):
+    '''Displays a table showing the cumulative voting power concentration held by the top 5, 10, 20, 50, and 100 wallets for a selected HIP.
+
+    Args:
+
+        hip_selection (str): The HIP selected by the user.
+        top_5 (float): Percentage of voting power held by the top 5 wallets.
+        top_10 (float): Percentage of voting power held by the top 10 wallets.
+        top_20 (float): Percentage of voting power held by the top 20 wallets.
+        top_50 (float): Percentage of voting power held by the top 50 wallets.
+        top_100 (float): Percentage of voting power held by the top 100 wallets.
+
+    Returns:
+        None.
+    '''
     st.write("")
     st.subheader(f"{hip_selection} Voting Power Distribution")
     st.caption("Cumulative voting power held by the top wallet groups.")
@@ -144,6 +206,19 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
     st.table(top_concentration_power, border='horizontal')
 
 def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
+    ''' Creates and displays a bar chart comparing the cumulative voting power concentration held by different wallet groups.
+
+    Args:
+
+        top_5 (float): Percentage of voting power held by the top 5 wallets.
+        top_10 (float): Percentage of voting power held by the top 10 wallets.
+        top_20 (float): Percentage of voting power held by the top 20 wallets.
+        top_50 (float): Percentage of voting power held by the top 50 wallets.
+        top_100 (float): Percentage of voting power held by the top 100 wallets.
+    
+    Returns:
+        None.
+    '''
     fig = px.bar(x= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"], y=[top_5, top_10, top_20, top_50, top_100],
                 text_auto=True,
                 labels= {
@@ -154,6 +229,15 @@ def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     st.plotly_chart(fig)
 
 def display_governance_by_topic_category(top_cat_metrics):
+    ''' Displays a grouped bar chart and table showing the distribution of passed, rejected, and withdrawn HIPs across topic categories.
+
+    Args:
+
+        top_cat_metrics (DataFrame): A summary DataFrame that showcases the unique HIP categories along with the counts for passed, rejected, and withdrawn proposals in each category.
+
+    Returns:
+        None.
+    '''
     st.subheader("Governance by Topic Categories")
     st.caption("Visualize the distribution of HIP outcomes across topic categories, highlighting the number of proposals passed, rejected, and withdrawn within each category to identify trends.")
     top_cat_metrics.index.name = "Categories"
@@ -169,6 +253,18 @@ def display_governance_by_topic_category(top_cat_metrics):
     st.plotly_chart(fig)
     st.table(top_cat_metrics, border='horizontal')
 def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation):
+    ''' Displays the Nakamoto and Gini coefficients along with their corresponding interpretations to explain voting power distribution.
+
+    Args:
+
+        nakamoto (int): The minimum number of wallets required to control at least 50% of total voting power.
+        nm_interpretation (str): A qualitative description of voting power concentration based on the calculated coefficient.
+        gini (float): The calculated Gini coefficient, where values closer to 0 indicate greater equality and values closer to 1 indicate greater inequality.
+        gini_interpretation (str): A qualitative description of voting power inequality based on the calculated coefficient.
+    
+    Returns:
+        None.
+    '''
     with st.container(border=True):
         st.subheader("Decentralization Metrics")
         col1, col2 = st.columns(2)
@@ -178,6 +274,23 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
         col2.caption(gini_interpretation)
 
 def get_hip_comparison_files(hip_files, wallet_data):
+    ''' Retrieves governance and wallet voting data for two selected HIPs, converts the selected HIP labels into numeric identifiers, filters the governance dataset, and loads the corresponding wallet CSV files. It also removes empty columns and converts voting power values into numeric data for further calculations.
+
+    Args:
+
+        hip_files (DataFrame): Dataset containing HIP proposal information.
+        wallet_data (dict): A dictionary where each key is a HIP proposal identifier (ex: 'HIP 98') and each value is the relative file path to its corresponding voting breakdown CSV file.
+
+    Returns:
+
+        tuple: A tuple containing the following data:
+            hip1_selection: The selected label for the first HIP.
+            hip1_gov_data: The governance data associated with the first HIP, including its voting details and results.
+            wallet_data_1: The wallet-level voting data for the first HIP, including individual wallets and their voting power.
+            hip2_selection: The selected label for the second HIP.
+            hip2_gov_data: The governance data associated with the second HIP, including its voting details and results.
+            wallet_data_2: The wallet-level voting data for the second HIP, including individual wallets and their voting power.
+    '''
     st.title("HIP Comparison")
     st.caption("Compare proposals side-by-side through key metrics to evaluate differences in voter participation and decentralization.")
     col1, col2 = st.columns(2)
@@ -202,6 +315,28 @@ def get_hip_comparison_files(hip_files, wallet_data):
     return hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2
 
 def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast, hip2_selection, hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast):
+    ''' Displays a side-by-side comparison of two HIPs using their voting dates, outcomes, topic categories, vote margins, quorum status, and total veHNT cast.
+
+    Args:
+
+        hip1_selection (str): First selected HIP.
+        hip1_vote_date (str): Date of the proposal vote.
+        hip1_outcome (str): The proposal's voting outcome.
+        hip1_category (str): The proposal's topic category.
+        hip1_vote_margin (float): The percentage voting margin.
+        hip1_quorum (str): The quorum status, standardized as 'Yes', 'No', or 'N/A'.
+        hip1_vehnt_cast (float): Total amount of veHNT cast on the proposal.
+        hip2_selection (str): First selected HIP.
+        hip2_vote_date (str): Date of the proposal vote.
+        hip2_outcome (str): The proposal's voting outcome.
+        hip2_category (str): The proposal's topic category.
+        hip2_vote_margin (float): The percentage voting margin.
+        hip2_quorum (str): The quorum status, standardized as 'Yes', 'No', or 'N/A'.
+        hip2_vehnt_cast (float): Total amount of veHNT cast on the proposal.
+
+    Returns:
+        None.
+    '''
     st.write("")
     st.write("")
     with st.container(border=True):
