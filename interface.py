@@ -29,10 +29,12 @@ def display_intro_message():
     - *percentage* -- The percentage of total voting power represented by the owner's vote
     """)
 
+    # Lists all HIPs currently included in the analyzer
     st.markdown("""
     HIPs included in the analyzer:
     - 98, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 113, 114, 116, 117, 118, 119, 122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 137, 138, 139, 140, 141, 142, 143, 144, 147, 148, 149, 150
     """)
+
     st.divider() # Divides sections on the website
 
 def get_user_selection():
@@ -44,13 +46,16 @@ def get_user_selection():
     Returns:
         hip_selection (str): The label for the HIP selected by the user.
     '''
-    st.title("HIP Analyzer") # A subheader for the Top N Wallets section
+    st.title("HIP Analyzer")
     st.caption("Explore individual Helium Improvement Proposals (HIPs) to analyze the top wallets, voting power distribution, and decentralization.")
     st.write("")
 
+    # Creates a bordered container for the proposal selection menu
     with st.container(border=True):
         st.subheader("Proposal Selection")
-        hip_selection = st.selectbox("Choose a HIP to explore its voting data:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"]) # Creates a selection box for the user to select the proposal voting data they wish to analyze
+
+        # Creates a selection box containing all available HIPs
+        hip_selection = st.selectbox("Choose a HIP to explore its voting data:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"])
 
     st.write("")
     st.subheader("Top N Wallet Data")
@@ -69,11 +74,14 @@ def display_results(top_n, top_n_df, top_percent):
         None.
     '''
     st.write("")
-    st.dataframe(top_n_df, hide_index=True, use_container_width=True) #Showcase a dataframe visualization of the top N wallets
+
+    # Displays the top N wallet records in a table that is stretched to fill the full width of its parent container
+    st.dataframe(top_n_df, hide_index=True, use_container_width=True)
 
     st.write("")
     st.write("")
-    # Alters the verbage of the total percentage message depending on the number of top wallets chosen by the user
+
+    # Changes the description depending on whether one wallet or multiple wallets were selected
     with st.container(border=True):
         if top_n == 1:
             st.metric(f"**Top {top_n} Voting Power Share:**", f"{top_percent:.2f}%", f"Of total voting power belongs to the top wallet.", icon="👑")
@@ -82,7 +90,6 @@ def display_results(top_n, top_n_df, top_percent):
             st.metric(f"**Top {top_n} Voting Power Share:**", f"{top_percent:.2f}%", f"Of total voting power belongs to the top {top_n} wallets.", icon="👑")
             st.write("")
             st.write("")
-
 
 def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):
     ''' Displays the overall Helium governance dashboard, including governance statistics, proposal outcomes, and voting participation.
@@ -110,52 +117,64 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
     st.caption("Explore Helium governance trends through voting analytics, average vote margins over time, and proposal outcomes across different topic categories.")
     st.write("")
     st.write("")
+
+    # Creates a bordered container for the governance dashboard
     with st.container(border=True):
         st.subheader("Governance Overview and Voting Analytics")
 
+        # Displays the main governance statistics
         st.write("1. Governance Summary")
         col1, col2 = st.columns(2)
+        
         with col1.container(border=True):
             st.metric("**Total HIPs**", hip_total)
+
         with col2.container(border=True):
             st.metric("**Approval Rate**", f"{approval_rate:.2f}%")
 
+        # Displays quorum success rate and average vote margin
         col3, col4 = st.columns(2)
+
         with col3.container(border=True):
             st.metric("**Quorum Success Rate**", f"{quorum_success_rate:.2f}%")
+
         with col4.container(border=True):
             st.metric("**Average Vote Margin**", f"{avg_vote_margin:.2f}%")
 
+        # Displays the number of proposals in each outcome category
         st.write("2. Proposal Outcomes")
         col5, col6, col7 = st.columns(3)
+
         col5.write(f"**{passed_hips}**") # Used information from: https://docs.streamlit.io/develop/api-reference/text/st.markdown
         col5.write("Passed")
+
         col6.write(f"**{rejected_hips}**")
         col6.write("Rejected")
+
         col7.write(f"**{withdrawn_hips}**")
         col7.write("Withdrawn")
+
+        # Creates a horizontal stacked bar chart to visualize proposal outcomes
         fig = go.Figure()
+        
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[approval_rate],
             name='Passed',
             orientation='h'))
-            #marker=dict(color='green')
     
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[rejection_rate],
             name='Rejected',
             orientation='h')),
-            #marker=dict(color='red')
     
         fig.add_trace(go.Bar(
             y=['HIP Outcomes'],
             x=[withdrawal_rate],
             name='Withdrawn',
-            orientation='h'))
-            #marker=dict(color='gray')
-         # Used information from: https://plotly.com/python/horizontal-bar-charts/
+            orientation='h')) # Used information from: https://plotly.com/python/horizontal-bar-charts/
+        
         fig.update_layout(barmode='stack',
         height=75,
         showlegend=True,
@@ -170,10 +189,15 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         )
         st.plotly_chart(fig)
 
+        # Displays total and average voting participation
         st.write("3. Voting Participation")
         col8, col9 = st.columns(2)
+
+        # Converts total veHNT from its original value into trillions
         total_vehnt_cast_trill = total_vehnt_cast/ 1000000000000
         col8.metric("Total veHNT Cast", f"{total_vehnt_cast_trill:,.2f}T")
+
+        # Converts average veHNT from its original value into billions
         avg_vehnt_cast_bill = avg_vehnt_cast / 1000000000
         col9.metric("Average veHNT Cast", f"{avg_vehnt_cast_bill:,.2f}B")
 
@@ -195,6 +219,7 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
     st.subheader(f"{hip_selection} Voting Power Distribution")
     st.caption("Cumulative voting power held by the top wallet groups.")
 
+    # Organizes the voting power concentration values into a DataFrame
     top_concentration_power = pd.DataFrame (
         {
             "Wallet Group": ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"],
@@ -202,6 +227,7 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
         }
     )
 
+    # Displays the concentration data in a table
     st.table(top_concentration_power, border='horizontal')
 
 def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
@@ -217,6 +243,8 @@ def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     Returns:
         None.
     '''
+
+    # Creates a bar chart to visualize voting power concentration
     fig = px.bar(x= ["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"], y=[top_5, top_10, top_20, top_50, top_100],
                 text_auto=True,
                 labels= {
@@ -224,6 +252,8 @@ def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
                     "y": "Voting Power Concentration (%)"
                 },
                 height=400) # Used information from: https://plotly.com/python/bar-charts/
+    
+    # Displays the bar chart in the Streamlit application
     st.plotly_chart(fig)
 
 def display_governance_by_topic_category(top_cat_metrics):
@@ -237,8 +267,11 @@ def display_governance_by_topic_category(top_cat_metrics):
     '''
     st.subheader("Governance by Topic Categories")
     st.caption("Visualize the distribution of HIP outcomes across topic categories, highlighting the number of proposals passed, rejected, and withdrawn within each category to identify trends.")
+
+    # Assigns a descriptive name to the DataFrame index
     top_cat_metrics.index.name = "Categories"
 
+    # Creates a grouped bar chart to compare proposal outcomes by category
     fig = px.histogram(top_cat_metrics, x=top_cat_metrics.index, y=["Passed", "Rejected", "Withdrawn"],
              barmode='group',
              height=400,
@@ -246,9 +279,11 @@ def display_governance_by_topic_category(top_cat_metrics):
                  "x": "Categories",
                  "value": "HIP Outcomes"
              }) # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.index.html#pandas.DataFrame.index
-    
+
+    # Displays the chart and the corresponding category data table
     st.plotly_chart(fig)
     st.table(top_cat_metrics, border='horizontal')
+
 def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation):
     ''' Displays the Nakamoto and Gini coefficients along with their corresponding interpretations to explain voting power distribution.
 
@@ -261,11 +296,18 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
     Returns:
         None.
     '''
+
+    # Creates a bordered container for the decentralization metrics
     with st.container(border=True):
         st.subheader("Decentralization Metrics")
+
         col1, col2 = st.columns(2)
+
+        # Displays the Nakamoto coefficient and its interpretation
         col1.metric("Nakamoto Coefficient", nakamoto)
         col1.caption(nm_interpretation)
+
+        # Displays the Gini coefficient and its interpretation
         col2.metric("Gini Coefficient", f"{gini:.2f}")
         col2.caption(gini_interpretation)
 
@@ -287,25 +329,39 @@ def get_hip_comparison_files(hip_files, wallet_data):
     '''
     st.title("HIP Comparison")
     st.caption("Compare proposals side-by-side through key metrics to evaluate differences in voter participation and decentralization.")
+
+    # Creates two columns for selecting the HIPs to compare
     col1, col2 = st.columns(2)
+
     with col1:
         hip1_selection = st.selectbox("Select First HIP:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"])
     with col2:
         hip2_selection = st.selectbox("Select Second HIP:", ["HIP 98", "HIP 101", "HIP 102", "HIP 103", "HIP 104", "HIP 105", "HIP 106", "HIP 107", "HIP 109", "HIP 110", "HIP 112", "HIP 113", "HIP 114", "HIP 116", "HIP 117", "HIP 118", "HIP 119", "HIP 122", "HIP 123", "HIP 124", "HIP 125", "HIP 129", "HIP 130", "HIP 131", "HIP 132", "HIP 133", "HIP 134", "HIP 137", "HIP 138", "HIP 139", "HIP 140", "HIP 141", "HIP 142", "HIP 143", "HIP 144", "HIP 147", "HIP 148", "HIP 149", "HIP 150"])
 
+    # Extracts the numeric HIP identifiers from the selection labels
     hip1_num = int(hip1_selection.replace("HIP ", ""))
     hip2_num = int(hip2_selection.replace("HIP ", ""))
 
+    # Filters the governance dataset to retrieve information for each HIP
     hip1_gov_data = hip_files.loc[hip_files["HIP #"] == hip1_num]
     hip2_gov_data = hip_files.loc[hip_files["HIP #"] == hip2_num]
+
+    # Loads the wallet voting data for the first selected HIP
     wallet_data_1 = pd.read_csv(wallet_data[hip1_selection])
+
+    # Removes columns that contain no data
     wallet_data_1 = wallet_data_1.dropna(axis=1, how='all')
+
+    # Removes commas from voting power values and converts them into numeric data, invalid or missing values are converted to NaN
     wallet_data_1["Vote Power"] = pd.to_numeric(
     wallet_data_1["Vote Power"].astype(str).str.replace(",", "", regex=False), errors="coerce")
+
+    # Loads and cleans the wallet voting data for the second selected HIP
     wallet_data_2 = pd.read_csv(wallet_data[hip2_selection])
     wallet_data_2 = wallet_data_2.dropna(axis=1, how='all')
     wallet_data_2["Vote Power"] = pd.to_numeric(
     wallet_data_2["Vote Power"].astype(str).str.replace(",", "", regex=False), errors="coerce")
+
     return hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2
 
 def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast, hip2_selection, hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast):
@@ -332,41 +388,50 @@ def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcom
     '''
     st.write("")
     st.write("")
+
+    # Creates a bordered container for the comparison table
     with st.container(border=True):
+
+        # Creates three columns for the metric labels and HIP values
         col1, col2, col3 = st.columns(3)
         col2.write(f"**{hip1_selection}**")
         col3.write(f"**{hip2_selection}**")
 
+        # Displays the voting dates for both HIPs
         col4, col5, col6 = st.columns(3)
         col4.write("**Date**")
         col5.write(f"{hip1_vote_date}")
         col6.write(f"{hip2_vote_date}")
 
+        # Displays the proposal outcomes
         col7, col8, col9 = st.columns(3)
         col7.write("**Outcome**")
         col8.write(f"{hip1_outcome}")
         col9.write(f"{hip2_outcome}")
 
+        # Displays the topic categories
         col10, col11, col12 = st.columns(3)
         col10.write("**Topic Category**")
         col11.write(f"{hip1_category}")
         col12.write(f"{hip2_category}")
 
+        # Displays the voting margins
         col13, col14, col15 = st.columns(3)
         col13.write("**Vote Margin (% Yes)**")
         col14.write(f"{hip1_vote_margin}")
         col15.write(f"{hip2_vote_margin}")
 
+        # Displays whether each proposal successfully met quorum
         col16, col17, col18 = st.columns(3)
         col16.write("**Quorum Met?**")
         col17.write(f"{hip1_quorum}")
         col18.write(f"{hip2_quorum}")
 
+        # Displays the total amount of veHNT cast for each HIP
         col19, col20, col21 = st.columns(3)
         col19.write("**Total veHNT Cast**")
         col20.write(f"{hip1_vehnt_cast:,.2f}")
         col21.write(f"{hip2_vehnt_cast:,.2f}")
-
 
 def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
     ''' Displays and compares voting power concentration between two HIPs. Creates a table and grouped bar chart showing the percentage of voting power held by the top 5, 10, 20, 50, and 100 participants for each HIP.
@@ -388,22 +453,29 @@ def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_to
     Returns:
         None.
     '''
+
+        # Organize the concentration values for both HIPs into a dictionary.
         top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
+
+        # Create a DataFrame with each top-N group as an index.
         top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
+        
         st.table(top_comparison, border='horizontal')
         
-
+        # Create a grouped bar chart to compare concentration across both HIPS.
         fig = px.bar(top_comparison, x=top_comparison.index, y=[hip1_selection, hip2_selection], text_auto=True, barmode="group", labels= {
             "x": "Top N",
             "value": "Concentration",
             "variable": "HIP"
         })
-
+    
+        # Set the axis and legend titles.
         fig.update_layout(
             xaxis_title = "Top N",
             yaxis_title = "Concentration (%)",
             legend_title = "HIP"
         )
+        
         st.plotly_chart(fig)
 
 def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation):
@@ -424,16 +496,22 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
     Returns:
         None.
     '''
+
+    # Creates a bordered container for the comparison table
     with st.container(border=True):
+
+        # Create columns to display the two HIPs and their corresponding metrics.
         col1, col2, col3 = st.columns(3)
         col2.write(f"**{hip1_selection}**")
         col3.write(f"**{hip2_selection}**")
 
+        # Displays the nakamoto coefficient for both HIPs
         col4, col5, col6 = st.columns(3)
         col4.write("**Nakamoto Coefficient**")
         col5.write(f"**{hip1_nakamoto}**")
         col6. write(f"**{hip2_nakamoto}**")
 
+        # Displays the gini coefficient for both HIPs
         col7, col8, col9 = st.columns(3)
         col7.write("**Gini Coefficient**")
         col8.write(f"**{hip1_gini:.2f}%**")
