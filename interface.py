@@ -42,7 +42,7 @@ def get_user_selection():
         None.
 
     Returns:
-        hip_selection (str): The HIP selected by the user.
+        hip_selection (str): The label for the HIP selected by the user.
     '''
     st.title("HIP Analyzer") # A subheader for the Top N Wallets section
     st.caption("Explore individual Helium Improvement Proposals (HIPs) to analyze the top wallets, voting power distribution, and decentralization.")
@@ -181,8 +181,7 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
     '''Displays a table showing the cumulative voting power concentration held by the top 5, 10, 20, 50, and 100 wallets for a selected HIP.
 
     Args:
-
-        hip_selection (str): The HIP selected by the user.
+        hip_selection (str): The selected label for the HIP.
         top_5 (float): Percentage of voting power held by the top 5 wallets.
         top_10 (float): Percentage of voting power held by the top 10 wallets.
         top_20 (float): Percentage of voting power held by the top 20 wallets.
@@ -209,7 +208,6 @@ def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     ''' Creates and displays a bar chart comparing the cumulative voting power concentration held by different wallet groups.
 
     Args:
-
         top_5 (float): Percentage of voting power held by the top 5 wallets.
         top_10 (float): Percentage of voting power held by the top 10 wallets.
         top_20 (float): Percentage of voting power held by the top 20 wallets.
@@ -232,7 +230,6 @@ def display_governance_by_topic_category(top_cat_metrics):
     ''' Displays a grouped bar chart and table showing the distribution of passed, rejected, and withdrawn HIPs across topic categories.
 
     Args:
-
         top_cat_metrics (DataFrame): A summary DataFrame that showcases the unique HIP categories along with the counts for passed, rejected, and withdrawn proposals in each category.
 
     Returns:
@@ -256,7 +253,6 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
     ''' Displays the Nakamoto and Gini coefficients along with their corresponding interpretations to explain voting power distribution.
 
     Args:
-
         nakamoto (int): The minimum number of wallets required to control at least 50% of total voting power.
         nm_interpretation (str): A qualitative description of voting power concentration based on the calculated coefficient.
         gini (float): The calculated Gini coefficient, where values closer to 0 indicate greater equality and values closer to 1 indicate greater inequality.
@@ -277,12 +273,10 @@ def get_hip_comparison_files(hip_files, wallet_data):
     ''' Retrieves governance and wallet voting data for two selected HIPs, converts the selected HIP labels into numeric identifiers, filters the governance dataset, and loads the corresponding wallet CSV files. It also removes empty columns and converts voting power values into numeric data for further calculations.
 
     Args:
-
         hip_files (DataFrame): Dataset containing HIP proposal information.
         wallet_data (dict): A dictionary where each key is a HIP proposal identifier (ex: 'HIP 98') and each value is the relative file path to its corresponding voting breakdown CSV file.
 
     Returns:
-
         tuple: A tuple containing the following data:
             hip1_selection: The selected label for the first HIP.
             hip1_gov_data: The governance data associated with the first HIP, including its voting details and results.
@@ -318,15 +312,14 @@ def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcom
     ''' Displays a side-by-side comparison of two HIPs using their voting dates, outcomes, topic categories, vote margins, quorum status, and total veHNT cast.
 
     Args:
-
-        hip1_selection (str): First selected HIP.
+        hip1_selection (str): The selected label for the first HIP.
         hip1_vote_date (str): Date of the proposal vote.
         hip1_outcome (str): The proposal's voting outcome.
         hip1_category (str): The proposal's topic category.
         hip1_vote_margin (float): The percentage voting margin.
         hip1_quorum (str): The quorum status, standardized as 'Yes', 'No', or 'N/A'.
         hip1_vehnt_cast (float): Total amount of veHNT cast on the proposal.
-        hip2_selection (str): First selected HIP.
+        hip2_selection (str): The selected label for the second HIP.
         hip2_vote_date (str): Date of the proposal vote.
         hip2_outcome (str): The proposal's voting outcome.
         hip2_category (str): The proposal's topic category.
@@ -376,6 +369,25 @@ def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcom
 
 
 def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
+    ''' Displays and compares voting power concentration between two HIPs. Creates a table and grouped bar chart showing the percentage of voting power held by the top 5, 10, 20, 50, and 100 participants for each HIP.
+
+    Args:
+        hip1_selection (str): The selected label for the first HIP.
+        hip1_top_5 (float): Percentage of voting power held by the top 5 wallets in HIP 1.
+        hip1_top_10 (float): Percentage of voting power held by the top 10 wallets in HIP 1.
+        hip1_top_20 (float): Percentage of voting power held by the top 20 wallets in HIP 1.
+        hip1_top_50 (float): Percentage of voting power held by the top 50 wallets in HIP 1.
+        hip1_top_100 (float): Percentage of voting power held by the top 100 wallets in HIP 1.
+        hip2_selection (str): The selected label for the second HIP.
+        hip2_top_5 (float): Percentage of voting power held by the top 5 wallets in HIP 2.
+        hip2_top_10 (float): Percentage of voting power held by the top 10 wallets in HIP 2.
+        hip2_top_20 (float): Percentage of voting power held by the top 20 wallets in HIP 2.
+        hip2_top_50 (float): Percentage of voting power held by the top 50 wallets in HIP 2.
+        hip2_top_100 (float): Percentage of voting power held by the top 100 wallets in HIP 2.
+
+    Returns:
+        None.
+    '''
         top_n_data = {hip1_selection: [hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100], hip2_selection: [hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100]}
         top_comparison = pd.DataFrame(data=top_n_data, index=["Top 5", "Top 10", "Top 20", "Top 50", "Top 100"])
         st.table(top_comparison, border='horizontal')
@@ -395,6 +407,23 @@ def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_to
         st.plotly_chart(fig)
 
 def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_nm_interpretation, hip1_gini, hip1_gini_interpretation, hip2_selection, hip2_nakamoto, hip2_nm_interpretation, hip2_gini, hip2_gini_interpretation):
+    ''' Displays and interprets decentralization metrics for two HIPs, presenting the Nakamoto and Gini coefficients side by side, followed by a comparison explaining which HIP has greater voting power concentration and which has a more equal distribution of voting power.
+
+    Args:
+        hip1_selection (str): The selected label for the first HIP.
+        hip1_nakamoto (int): The minimum number of wallets required to control at least 50% of total voting power for HIP 1.
+        hip1_nm_interpretation (str): A qualitative description of voting power concentration based on the calculated coefficient for HIP 1.
+        hip1_gini (float): The calculated Gini coefficient, where values closer to 0 indicate greater equality and values closer to 1 indicate greater inequality for HIP 1.
+        hip1_gini_interpretation (str): A qualitative description of voting power inequality based on the calculated coefficient for HIP 1.
+        hip2_selection (str): The selected label for the second HIP.
+        hip2_nakamoto (int): The minimum number of wallets required to control at least 50% of total voting power for HIP 2.
+        hip2_nm_interpretation (str): A qualitative description of voting power concentration based on the calculated coefficient for HIP 2.
+        hip2_gini (float): The calculated Gini coefficient, where values closer to 0 indicate greater equality and values closer to 1 indicate greater inequality for HIP 2.
+        hip2_gini_interpretation (str): A qualitative description of voting power inequality based on the calculated coefficient for HIP 2.
+
+    Returns:
+        None.
+    '''
     with st.container(border=True):
         col1, col2, col3 = st.columns(3)
         col2.write(f"**{hip1_selection}**")
@@ -432,6 +461,14 @@ def display__comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, 
 
 
 def display_avg_vote_margin_over_time(monthly_averages):
+    ''' Displays a line chart showing the average vote margin over time by converting the DataFrame index to datetime format and plotting the monthly average percentage of 'Yes' votes over time.
+
+    Args:
+        monthly_averages (pandas.Series): A Series containing the average voting margin for each month, indexed by monthly periods in chronological order.
+
+    Returns:
+        None.
+    '''
     monthly_averages.index = pd.to_datetime(
     monthly_averages.index.astype(str))
     fig = px.line(monthly_averages, x=monthly_averages.index, y=monthly_averages.values, labels= {
