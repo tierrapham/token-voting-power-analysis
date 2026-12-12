@@ -51,14 +51,8 @@ Follow these steps to download and run the application locally:
 Ensure the main governance CSV file and hip_records directory containing the individual wallet voting CSV files are present in the directory.
 
 ### Run and Usage Instructions:
-1. **Launch the Governance Dashboard**:
+- **Launch the Helium Governance Analyzer application**:
     - macOS: ```python3 -m streamlit run Helium_Governance_Analyzer.py```
     - Windows: ```python -m streamlit run Helium_Governance_Analyzer.py```
-2. **Launch the Individual HIP Analyzer**:
-    - macOS: ```python3 -m streamlit run 1_HIP_Analyzer.py```
-    - Windows: ```python -m streamlit run 1_HIP_Analyzer.py```
-3. **Launch the HIP Comparison Tool**:
-    - macOS: ```python3 -m streamlit run 2_HIP_Comparison_Tool.py```
-    - Windows: ```python -m streamlit run 2_HIP_Comparison_Tool.py```
 
 Streamlit will provide a local URL where you can access the interactive dashboard in your web browser.
