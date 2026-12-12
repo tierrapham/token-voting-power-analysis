@@ -324,7 +324,7 @@ def get_hip_comparison_files(hip_files, wallet_data):
             hip2_gov_data: The governance data associated with the second HIP, including its voting details and results.
             wallet_data_2: The wallet-level voting data for the second HIP, including individual wallets and their voting power.
     '''
-    st.title("HIP Comparison")
+    st.title("HIP Comparison Tool")
     st.caption("Compare proposals side-by-side through key metrics to evaluate differences in voter participation and decentralization.")
 
     # Creates two columns for selecting the HIPs to compare
