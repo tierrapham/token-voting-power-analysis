@@ -516,7 +516,7 @@ def display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, h
 
         st.write("")
         st.write("")
-
+        st.divider()
         # Compare Nakamoto coefficients to determine which HIP has greater voting power concentration.
         if hip1_nakamoto < hip2_nakamoto:
             string1 = "HIP 1 has a lower Nakamoto coefficient than HIP 2, meaning it requires fewer participants to reach the threshold of voting power and therefore has greater voting power concentration. "
