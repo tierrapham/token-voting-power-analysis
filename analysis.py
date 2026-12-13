@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def top_n_voting_power (df, top_n):
     ''' Identifies the top N wallets with the highest voting power and calculates their combined percentage of the total voting power.
 
@@ -44,6 +45,7 @@ def top_n_voting_power (df, top_n):
     top_percent = (top_n_vote_power/total_vote_power)*100 
 
     return top_n_df, top_percent
+
 
 def hip_dashboard_metrics(hip_df):
     ''' Calculates key governance metrics (proposal outcomes, quorum participation, voting margins, and veHNT participation) for the HIP proposal dashboard.
@@ -106,6 +108,7 @@ def hip_dashboard_metrics(hip_df):
     
     return hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast
 
+
 def voting_power_concentration(df):
     ''' Measures the concentration of voting power among the largest wallets by calculating the combined percentage of total voting power controlled by the top 5, 10, 20, 50, and 100 wallets.
 
@@ -164,6 +167,7 @@ def voting_power_concentration(df):
 
     return top_5, top_10, top_20, top_50, top_100
 
+
 def governance_by_topic_category (wallet_hip_data):
     ''' Categorizes HIP governance outcomes according to their topic categories, calculates the number of passed and rejected proposals within each topic category, and creates a summary DataFrame displaying the results.
 
@@ -200,6 +204,7 @@ def governance_by_topic_category (wallet_hip_data):
         topic_categories.loc[category, 'Withdrawn'] = withdrawn_hips.get(category, 0)
     
     return topic_categories
+
 
 def nakamoto_coefficient(hip_file):
     ''' Calculates the Nakamoto coefficient (the minimum number of wallets required to collectively control at least 50% of total voting power) to measure voting power concentration. It also provides a qualitative interpretation of the resulting concentration level.
@@ -247,6 +252,7 @@ def nakamoto_coefficient(hip_file):
         interpretation = "There is low voting power concentration. A large number of wallets are needed to reach 50% of voting power."
     
     return nakamoto, interpretation
+
 
 def gini_coefficient(hip_file):
     ''' Sorts wallets by voting power and calculates the Gini coefficient to evaluate how evenly voting power is distributed. It also provides a qualitative interpretation of the resulting level of inequality.
@@ -305,6 +311,7 @@ def gini_coefficient(hip_file):
         interpretation = "There is very high inequality in voting power."
     return gini, interpretation
 
+
 def get_comparison_hip_governance_metrics(hip_gov_data):
     ''' Retrieves the proposal's voting date, outcome, topic category, voting margin, quorum status, and total veHNT cast for comparison.
     It also standardizes the quorum status into a more readable format.
@@ -344,6 +351,7 @@ def get_comparison_hip_governance_metrics(hip_gov_data):
     vehnt_cast = hip_gov_data["Total veHNT cast"].iloc[0]
 
     return vote_date, outcome, category, vote_margin, quorum, vehnt_cast
+
 
 def avg_vote_margin_over_time (hip_df):
     ''' Calculates the average HIP voting margin for each month.

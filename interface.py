@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import pandas as pd
 import plotly.express as px
 
+
 def display_intro_message():
     ''' Displays the application title, introduction, and information about the voting data and HIPs included in the analyzer
 
@@ -37,6 +38,7 @@ def display_intro_message():
 
     st.divider() # Divides sections on the website
 
+
 def get_user_selection():
     ''' Displays the HIP Analyzer selection menu and allows users to select which HIP's voting data they want to analyze.
 
@@ -61,6 +63,7 @@ def get_user_selection():
     st.subheader("Top N Wallet Data")
 
     return hip_selection
+
 
 def display_results(top_n, top_n_df, top_percent):
     ''' Displays a table/DataFrame of the top N wallets and a metric showing their combined percentage of total voting power.
@@ -90,6 +93,7 @@ def display_results(top_n, top_n_df, top_percent):
             st.metric(f"**Top {top_n} Voting Power Share:**", f"{top_percent:.2f}%", f"Of total voting power belongs to the top {top_n} wallets.", icon="👑")
             st.write("")
             st.write("")
+
 
 def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips, approval_rate, rejection_rate, withdrawal_rate, quorum_success_rate, avg_vote_margin, total_vehnt_cast, avg_vehnt_cast):
     ''' Displays the overall Helium governance dashboard, including governance statistics, proposal outcomes, and voting participation.
@@ -198,6 +202,7 @@ def display_hip_dashboard(hip_total, passed_hips, rejected_hips, withdrawn_hips,
         avg_vehnt_cast_bill = avg_vehnt_cast / 1000000000
         col9.metric("Average veHNT Cast", f"{avg_vehnt_cast_bill:,.2f}B")
 
+
 def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_50, top_100):
     '''Displays a table showing the cumulative voting power concentration held by the top 5, 10, 20, 50, and 100 wallets for a selected HIP.
 
@@ -227,6 +232,7 @@ def display_vote_power_concentration(hip_selection, top_5, top_10, top_20, top_5
     # Displays the concentration data in a table
     st.table(top_concentration_power, border='horizontal')
 
+
 def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     ''' Creates and displays a bar chart comparing the cumulative voting power concentration held by different wallet groups.
 
@@ -252,6 +258,7 @@ def voting_power_distribution_bar_chart(top_5, top_10, top_20, top_50, top_100):
     
     # Displays the bar chart in the Streamlit application
     st.plotly_chart(fig)
+
 
 def display_governance_by_topic_category(top_cat_metrics):
     ''' Displays a grouped bar chart and table showing the distribution of passed, rejected, and withdrawn HIPs across topic categories.
@@ -281,6 +288,7 @@ def display_governance_by_topic_category(top_cat_metrics):
     st.plotly_chart(fig)
     st.table(top_cat_metrics, border='horizontal')
 
+
 def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation):
     ''' Displays the Nakamoto and Gini coefficients along with their corresponding interpretations to explain voting power distribution.
 
@@ -307,6 +315,7 @@ def display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_int
         # Displays the Gini coefficient and its interpretation
         col2.metric("Gini Coefficient", f"{gini:.2f}")
         col2.caption(gini_interpretation)
+
 
 def get_hip_comparison_files(hip_files, wallet_data):
     ''' Retrieves governance and wallet voting data for two selected HIPs, converts the selected HIP labels into numeric identifiers, filters the governance dataset, and loads the corresponding wallet CSV files. It also removes empty columns and converts voting power values into numeric data for further calculations.
@@ -360,6 +369,7 @@ def get_hip_comparison_files(hip_files, wallet_data):
     wallet_data_2["Vote Power"].astype(str).str.replace(",", "", regex=False), errors="coerce")
 
     return hip1_selection, hip1_gov_data, wallet_data_1, hip2_selection, hip2_gov_data, wallet_data_2
+
 
 def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcome, hip1_category, hip1_vote_margin, hip1_quorum, hip1_vehnt_cast, hip2_selection, hip2_vote_date, hip2_outcome, hip2_category, hip2_vote_margin, hip2_quorum, hip2_vehnt_cast):
     ''' Displays a side-by-side comparison of two HIPs using their voting dates, outcomes, topic categories, vote margins, quorum status, and total veHNT cast.
@@ -430,6 +440,7 @@ def display_two_hip_comparison_table(hip1_selection, hip1_vote_date, hip1_outcom
         col20.write(f"{hip1_vehnt_cast:,.2f}")
         col21.write(f"{hip2_vehnt_cast:,.2f}")
 
+
 def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_top_10, hip1_top_20, hip1_top_50, hip1_top_100, hip2_selection, hip2_top_5, hip2_top_10, hip2_top_20, hip2_top_50, hip2_top_100):
     ''' Displays and compares voting power concentration between two HIPs. Creates a table and grouped bar chart showing the percentage of voting power held by the top 5, 10, 20, 50, and 100 participants for each HIP.
 
@@ -474,6 +485,7 @@ def display_two_hip_comparison_concentration(hip1_selection, hip1_top_5, hip1_to
     )
     
     st.plotly_chart(fig)
+
 
 def display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_gini, hip2_selection, hip2_nakamoto, hip2_gini):
     ''' Displays and interprets decentralization metrics for two HIPs, presenting the Nakamoto and Gini coefficients side by side, followed by a comparison explaining which HIP has greater voting power concentration and which has a more equal distribution of voting power.

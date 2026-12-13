@@ -34,5 +34,6 @@ def main():
     # Displays the HIP voting outcome breakdown for each topic category.
     display_governance_by_topic_category(topic_categories_df)
 
+
 if __name__ == "__main__":
     main()

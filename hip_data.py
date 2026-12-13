@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def get_files():
     # A dictionary to associate each HIP selection with the correct file pathway
     '''Creates a dictionary, mapping each HIP proposal selection to its corresponding
@@ -58,6 +59,7 @@ def get_files():
 
     return hip_files
 
+
 def load_selected_data (hip_files, hip_selection):
     ''' Loads the wallet voting data for the selected HIP proposal from its CSV file.
 
@@ -76,6 +78,7 @@ def load_selected_data (hip_files, hip_selection):
     df = df.dropna(axis=1, how='all')
 
     return df
+
 
 def load_hip_data():
     '''Loads and cleans HIP data from the main CSV file by removing rows and columns with only missing values and/or duplicates.
@@ -100,6 +103,7 @@ def load_hip_data():
     hip_df = hip_df.drop_duplicates() # Used information from: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
 
     return hip_df
+
 
 def get_wallet_hip_data(hip_df):
     ''' Filters the main HIP proposal data file to include only proposals with

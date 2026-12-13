@@ -2,6 +2,7 @@ from hip_data import *
 from analysis import *
 from interface import *
 
+
 def main():
     # Retrieves the dictionary containing the file paths for the available HIP voting data.
     wallet_data_paths = get_files()
@@ -43,6 +44,7 @@ def main():
 
     # Displays a comparison of the decentralization metrics for both HIP proposals.
     display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_gini, hip2_selection, hip2_nakamoto, hip2_gini)
+
 
 if __name__ == "__main__":
     main()
