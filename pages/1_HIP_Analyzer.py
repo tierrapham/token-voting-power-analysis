@@ -3,7 +3,17 @@ from analysis import *
 from interface import *
 
 
+# Define the main function responsible for controlling the execution and overall workflow for the individual HIP Analyzer page
 def main():
+    ''' Runs the individual HIP Analyzer page by getting the user's HIP selection, loading the selcted HIP wallet voting dataset, getting the user's top wallet number selection, calculating the voting power percentage held by top wallet groups (top 5, 10, 20, 50, 100), calulating the Nakamoto and Gini coefficients, and displaying dashboards and charts.
+    
+    Args:
+        None.
+
+    Returns:
+        None.
+    '''
+
     # Retrieves the dictionary containing the file paths for the available HIP voting data.
     wallet_data_paths = get_files()
 
@@ -41,5 +51,8 @@ def main():
     display_decentralization_metrics(nakamoto, nm_interpretation, gini, gini_interpretation)
 
 
+# Check whether this Python file is being executed directly rather than being imported as a module
 if __name__ == "__main__":
+
+   # Execute the main function to start the application
     main()

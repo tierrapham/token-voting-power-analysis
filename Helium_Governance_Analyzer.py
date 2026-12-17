@@ -3,7 +3,17 @@ from analysis import *
 from interface import *
 
 
+# Define the main function responsible for controlling the execution and overall workflow for the HIP Governance Analyzer page
 def main():
+    ''' Runs the main HIP Governance Analyzer page by loading the introductory message, loading and filtering the proposal dataset, calculating the key governance metrics, and displaying all dashboard information and charts.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    '''
+
     # Displays the introductory message for the HIP governance dashboard.
     display_intro_message()
 
@@ -35,5 +45,8 @@ def main():
     display_governance_by_topic_category(topic_categories_df)
 
 
+# Check whether this Python file is being executed directly rather than being imported as a module
 if __name__ == "__main__":
+
+   # Execute the main function to start the application
     main()

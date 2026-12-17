@@ -3,7 +3,17 @@ from analysis import *
 from interface import *
 
 
+# Define the main function responsible for controlling the execution and overall workflow for the HIP Comparison Tool page
 def main():
+    ''' Runs the HIP Comparison Tool page by loading and filtering the main HIP dataset to contain information only for the proposals for which wallet information can be obtained, getting user input for two HIPs to compare, locating the information for the two selected HIPs in the datasets, calculating key metrics, and displaying dashboards/tables/charts.
+    
+    Args:
+        None.
+
+    Returns:
+        None.
+    '''
+
     # Retrieves the dictionary containing the file paths for the available HIP voting data.
     wallet_data_paths = get_files()
 
@@ -46,5 +56,8 @@ def main():
     display_comparison_decentralization_metrics(hip1_selection, hip1_nakamoto, hip1_gini, hip2_selection, hip2_nakamoto, hip2_gini)
 
 
+# Check whether this Python file is being executed directly rather than being imported as a module
 if __name__ == "__main__":
+
+   # Execute the main function to start the application
     main()
